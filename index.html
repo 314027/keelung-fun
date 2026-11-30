@@ -16,13 +16,58 @@
     body {
       background: #ffffff;
       font-family: "Noto Sans TC", sans-serif;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
-    /* 首頁 */
+    /* =========================
+       導覽列
+    ========================= */
+
+    .navbar {
+      width: 100%;
+      height: 75px;
+      background-color: #026493;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: #86b649;
+    }
+
+    /* =========================
+       首頁主要區域
+    ========================= */
+
     .home {
       width: 100%;
-      min-height: 100vh;
+      min-height: calc(100vh - 75px);
       position: relative;
       display: flex;
       justify-content: center;
@@ -31,7 +76,8 @@
       isolation: isolate;
     }
 
-    /* 中央人物 */
+    /* 中央人物圖片 */
+
     .characters {
       width: 72%;
       max-width: 880px;
@@ -41,7 +87,10 @@
       object-fit: contain;
     }
 
-    /* 圓點基本設定 */
+    /* =========================
+       圓點基本設定
+    ========================= */
+
     .dot {
       position: absolute;
       display: block;
@@ -51,6 +100,7 @@
     }
 
     /* 左側圓點 */
+
     .dot-1 {
       width: 190px;
       height: 190px;
@@ -123,6 +173,7 @@
     }
 
     /* 右側圓點 */
+
     .dot-9 {
       width: 210px;
       height: 210px;
@@ -195,7 +246,10 @@
       animation-delay: 2s;
     }
 
-    /* 漂浮動畫 */
+    /* =========================
+       圓點漂浮動畫
+    ========================= */
+
     @keyframes float {
       0%, 100% {
         transform: translateY(0);
@@ -206,8 +260,34 @@
       }
     }
 
-    /* 手機版 */
+    /* =========================
+       手機版調整
+    ========================= */
+
     @media (max-width: 768px) {
+
+      .navbar {
+        height: auto;
+        min-height: 70px;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+      }
+
       .characters {
         width: 95%;
       }
@@ -252,14 +332,39 @@
         height: 25px;
       }
     }
+
   </style>
 </head>
 
 <body>
 
+  <!-- =========================
+       導覽列
+  ========================= -->
+
+  <nav class="navbar">
+
+    <div class="logo">基隆哪裡趣</div>
+
+    <div class="nav-links">
+      <a href="#">首頁</a>
+      <a href="#">景點介紹</a>
+      <a href="#">美食探索</a>
+      <a href="#">旅遊地圖</a>
+      <a href="#">關於我們</a>
+    </div>
+
+  </nav>
+
+
+  <!-- =========================
+       首頁內容
+  ========================= -->
+
   <main class="home">
 
-    <!-- 左右漂浮圓點 -->
+    <!-- 左側圓點 -->
+
     <span class="dot dot-1"></span>
     <span class="dot dot-2"></span>
     <span class="dot dot-3"></span>
@@ -268,6 +373,8 @@
     <span class="dot dot-6"></span>
     <span class="dot dot-7"></span>
     <span class="dot dot-8"></span>
+
+    <!-- 右側圓點 -->
 
     <span class="dot dot-9"></span>
     <span class="dot dot-10"></span>
@@ -279,6 +386,7 @@
     <span class="dot dot-16"></span>
 
     <!-- 中央人物圖片 -->
+
     <img
       src="assets/characters.png"
       alt="基隆哪裡趣角色插畫"
