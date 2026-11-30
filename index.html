@@ -1,68 +1,72 @@
+/* 兩側大型圓點 */
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 1;
+  animation: float 6s ease-in-out infinite;
+}
 
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>基隆哪裡趣</title>
+/* 左側 */
+.dot:nth-child(1) {
+  width: 180px;
+  height: 180px;
+  background: #F5C95B;
+  left: 5%;
+  top: 15%;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+.dot:nth-child(2) {
+  width: 110px;
+  height: 110px;
+  background: #80C9D8;
+  left: 12%;
+  bottom: 12%;
+  animation-delay: 1s;
+}
 
-        body {
-            width: 100%;
-            min-height: 100vh;
-            background-image: url("assets/background.png");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            overflow-x: hidden;
-        }
+.dot:nth-child(3) {
+  width: 65px;
+  height: 65px;
+  background: #F19A9A;
+  left: 3%;
+  top: 55%;
+  animation-delay: 2s;
+}
 
-        /* 首頁主要區域 */
-        .home {
-            width: 100%;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
+/* 右側 */
+.dot:nth-child(4) {
+  width: 200px;
+  height: 200px;
+  background: #A6CFA8;
+  right: 4%;
+  top: 12%;
+  animation-delay: 1.5s;
+}
 
-        /* 中央人物插畫 */
-        .characters {
-            width: 72%;
-            max-width: 880px;
-            height: auto;
-            object-fit: contain;
-            position: relative;
-            z-index: 2;
-        }
+.dot:nth-child(5) {
+  width: 130px;
+  height: 130px;
+  background: #F19A9A;
+  right: 10%;
+  bottom: 10%;
+  animation-delay: 2s;
+}
 
-        /* 手機版 */
-        @media (max-width: 600px) {
-            .characters {
-                width: 95%;
-            }
-        }
-    </style>
-</head>
+.dot:nth-child(6) {
+  width: 75px;
+  height: 75px;
+  background: #80C9D8;
+  right: 3%;
+  top: 55%;
+  animation-delay: 0.5s;
+}
 
-<body>
-
-    <main class="home">
-
-        <img
-            src="assets/characters.png"
-            alt="基隆哪裡趣角色插畫"
-            class="characters"
-        >
-
-    </main>
-
-</body>
-</html>
+/* 上下漂浮動畫 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-25px);
+  }
+}
