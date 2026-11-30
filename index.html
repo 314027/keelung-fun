@@ -1,72 +1,180 @@
-/* 兩側大型圓點 */
-.dot {
-  position: absolute;
-  border-radius: 50%;
-  z-index: 1;
-  animation: float 6s ease-in-out infinite;
-}
 
-/* 左側 */
-.dot:nth-child(1) {
-  width: 180px;
-  height: 180px;
-  background: #F5C95B;
-  left: 5%;
-  top: 15%;
-}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基隆哪裡趣</title>
 
-.dot:nth-child(2) {
-  width: 110px;
-  height: 110px;
-  background: #80C9D8;
-  left: 12%;
-  bottom: 12%;
-  animation-delay: 1s;
-}
+  <style>
+    /* 基本設定 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-.dot:nth-child(3) {
-  width: 65px;
-  height: 65px;
-  background: #F19A9A;
-  left: 3%;
-  top: 55%;
-  animation-delay: 2s;
-}
+    body {
+      background-color: #ffffff;
+      font-family: "Noto Sans TC", sans-serif;
+      overflow: hidden;
+    }
 
-/* 右側 */
-.dot:nth-child(4) {
-  width: 200px;
-  height: 200px;
-  background: #A6CFA8;
-  right: 4%;
-  top: 12%;
-  animation-delay: 1.5s;
-}
+    /* 首頁主要區域 */
+    .home {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
 
-.dot:nth-child(5) {
-  width: 130px;
-  height: 130px;
-  background: #F19A9A;
-  right: 10%;
-  bottom: 10%;
-  animation-delay: 2s;
-}
+    /* 中央人物插畫 */
+    .characters {
+      width: 72%;
+      max-width: 880px;
+      height: auto;
+      position: relative;
+      z-index: 2;
+      object-fit: contain;
+    }
 
-.dot:nth-child(6) {
-  width: 75px;
-  height: 75px;
-  background: #80C9D8;
-  right: 3%;
-  top: 55%;
-  animation-delay: 0.5s;
-}
+    /* 圓點基本樣式 */
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 1;
+      animation: float 6s ease-in-out infinite;
+    }
 
-/* 上下漂浮動畫 */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-25px);
-  }
-}
+    /* 左側圓點 */
+    .dot-1 {
+      width: 180px;
+      height: 180px;
+      background: #F5C95B;
+      left: 5%;
+      top: 15%;
+    }
+
+    .dot-2 {
+      width: 110px;
+      height: 110px;
+      background: #80C9D8;
+      left: 12%;
+      bottom: 12%;
+      animation-delay: 1s;
+    }
+
+    .dot-3 {
+      width: 65px;
+      height: 65px;
+      background: #F19A9A;
+      left: 3%;
+      top: 55%;
+      animation-delay: 2s;
+    }
+
+    /* 右側圓點 */
+    .dot-4 {
+      width: 200px;
+      height: 200px;
+      background: #A6CFA8;
+      right: 4%;
+      top: 12%;
+      animation-delay: 1.5s;
+    }
+
+    .dot-5 {
+      width: 130px;
+      height: 130px;
+      background: #F19A9A;
+      right: 10%;
+      bottom: 10%;
+      animation-delay: 2s;
+    }
+
+    .dot-6 {
+      width: 75px;
+      height: 75px;
+      background: #80C9D8;
+      right: 3%;
+      top: 55%;
+      animation-delay: 0.5s;
+    }
+
+    /* 圓點漂浮動畫 */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-25px);
+      }
+    }
+
+    /* 手機版調整 */
+    @media (max-width: 768px) {
+      .characters {
+        width: 95%;
+      }
+
+      .dot-1 {
+        width: 100px;
+        height: 100px;
+      }
+
+      .dot-2 {
+        width: 70px;
+        height: 70px;
+      }
+
+      .dot-3 {
+        width: 40px;
+        height: 40px;
+      }
+
+      .dot-4 {
+        width: 110px;
+        height: 110px;
+      }
+
+      .dot-5 {
+        width: 80px;
+        height: 80px;
+      }
+
+      .dot-6 {
+        width: 45px;
+        height: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="home">
+
+    <!-- 左右漂浮圓點 -->
+    <span class="dot dot-1"></span>
+    <span class="dot dot-2"></span>
+    <span class="dot dot-3"></span>
+    <span class="dot dot-4"></span>
+    <span class="dot dot-5"></span>
+    <span class="dot dot-6"></span>
+
+    <!-- 中央人物圖片 -->
+    <img
+      src="assets/characters.png"
+      alt="基隆哪裡趣角色插畫"
+      class="characters"
+    >
+
+  </main>
+
+</body>
+</html>
