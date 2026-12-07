@@ -645,6 +645,7 @@
     const bigSpots = [
       {
         name: "安德宮",
+        image: "./images/暖暖安德宮正面照.jpg",
         description: "安德宮是暖暖在地的信仰與生活文化據點。走訪廟宇，可以從建築裝飾、祭祀活動與周遭環境，認識地方居民長久以來的信仰生活。"
       },
       {
@@ -745,7 +746,7 @@
 
         card.innerHTML = `
           <div class="spot-photo">
-            <span>景點照片 ${index + 1}</span>
+            <img src="${spot.image}" alt="${spot.name}">
           </div>
 
           <div class="spot-info">
