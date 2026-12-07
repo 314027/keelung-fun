@@ -646,7 +646,8 @@
       {
         name: "安德宮",
         image: "./images/暖暖安德宮正面照.jpg",
-        description: "安德宮是暖暖在地的信仰與生活文化據點。走訪廟宇，可以從建築裝飾、祭祀活動與周遭環境，認識地方居民長久以來的信仰生活。"
+        overview: "安德宮是暖暖在地的信仰與生活文化據點。",
+        detail:"暖暖安德宮，位於臺灣基隆市暖暖區暖暖里，為暖暖的信仰中心，其媽祖稱為「暖暖媽祖」。為暖暖三大廟之一，另外兩座同樣是清朝建立的暖暖東興廟、有應公廟。廟中最具特色的是全台僅存的木雕百年門神雕像，重達60公斤，保存完好，極具文化與歷史價值。廟前碑林篆刻著基隆人士周玉謙、王廷理、王溥、周植夫、何崇嶽、周枝萬、王雪樵、倪蔣懷、陳其寅的詩文，為書法家蔣孟樑所揮毫，稱為「古今名人碑林」。"
       },
       {
         name: "暖暖車站",
@@ -752,7 +753,7 @@
           <div class="spot-info">
             <span class="spot-type">${type}</span>
             <h3>${spot.name}</h3>
-            <p>${spot.description.slice(0, 42)}...</p>
+            <p>${spot.overview}</p>
             <span class="more">查看詳細介紹 →</span>
           </div>
         `;
@@ -774,7 +775,7 @@
     function openSpotDialog(spot, type) {
       document.getElementById("dialogType").textContent = type;
       document.getElementById("dialogTitle").textContent = spot.name;
-      document.getElementById("dialogDescription").textContent = spot.description;
+      document.getElementById("dialogDescription").textContent = spot.detail;
 
       spotDialog.showModal();
     }
