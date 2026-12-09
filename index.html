@@ -1,904 +1,781 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>基隆哪裡趣｜探索暖暖</title>
-
-  <style>
-    :root {
-      --blue: #026493;
-      --green: #86b649;
-      --light-blue: #2aabd5;
-      --white: #ffffff;
-      --dark: #263943;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: var(--white);
-      color: var(--dark);
-      overflow-x: hidden;
-    }
-
-    /* 導覽列 */
-    nav {
-      width: 100%;
-      height: 75px;
-      padding: 0 7%;
-      background: var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-    }
-
-    .logo {
-      color: white;
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .nav-links a {
-      color: white;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      transition: 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: #d5f2a9;
-      transform: translateY(-2px);
-    }
-
-    /* 主要內容 */
-    main {
-      position: relative;
-      z-index: 1;
-    }
-
-    section {
-      position: relative;
-      padding: 90px 8%;
-      background: transparent;
-    }
-
-    /* 首頁 */
-    #home {
-      min-height: 680px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      text-align: center;
-      padding-top: 65px;
-      padding-bottom: 75px;
-    }
-
-    .home-tag {
-      color: var(--green);
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 4px;
-      margin-bottom: 15px;
-    }
-
-    .home-title {
-      color: var(--blue);
-      font-size: clamp(38px, 6vw, 70px);
-      font-weight: 900;
-      letter-spacing: 5px;
-      margin-bottom: 12px;
-    }
-
-    .home-subtitle {
-      font-size: 19px;
-      color: #647780;
-      letter-spacing: 3px;
-      margin-bottom: 25px;
-    }
-
-    .characters {
-      width: min(620px, 85%);
-      max-height: 400px;
-      object-fit: contain;
-      margin: 5px auto 25px;
-      display: block;
-      position: relative;
-      z-index: 2;
-    }
-
-    .home-description {
-      max-width: 650px;
-      line-height: 2;
-      color: #60717a;
-      font-size: 16px;
-      margin-bottom: 30px;
-    }
-
-    .start-button {
-      display: inline-block;
-      background: var(--green);
-      color: white;
-      text-decoration: none;
-      padding: 13px 38px;
-      border-radius: 40px;
-      font-size: 16px;
-      font-weight: 800;
-      transition: 0.3s;
-      box-shadow: 0 5px 15px rgba(134,182,73,0.2);
-    }
-
-    .start-button:hover {
-      background: var(--blue);
-      transform: translateY(-4px);
-    }
-
-    /* 區塊標題 */
-    .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-heading .en {
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 4px;
-      margin-bottom: 8px;
-    }
-
-    .section-heading h2 {
-      color: var(--blue);
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 900;
-      letter-spacing: 3px;
-    }
-
-    .section-heading p {
-      color: #788990;
-      font-size: 15px;
-      margin-top: 12px;
-      line-height: 1.8;
-    }
-
-    /* 專題簡介 */
-    #about {
-      padding-top: 70px;
-      padding-bottom: 100px;
-    }
-
-    .about-box {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 45px;
-      border-radius: 25px;
-      background: white;
-      border: 2px solid #e7f1f4;
-      box-shadow: 0 10px 35px rgba(2,100,147,0.07);
-      text-align: center;
-    }
-
-    .about-box p {
-      font-size: 17px;
-      line-height: 2.2;
-      color: #586c75;
-    }
-
-    .about-colors {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .about-colors span {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-    }
-
-    .about-colors span:nth-child(1) {
-      background: var(--blue);
-    }
-
-    .about-colors span:nth-child(2) {
-      background: var(--green);
-    }
-
-    .about-colors span:nth-child(3) {
-      background: var(--light-blue);
-    }
-
-    /* 景點區 */
-    .spot-section {
-      padding-top: 70px;
-      padding-bottom: 100px;
-    }
-
-    .spot-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
-    }
-
-    #small-spots .spot-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .spot-card {
-      background: white;
-      border: 1px solid #e5eef1;
-      border-radius: 18px;
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: 0 5px 20px rgba(2,100,147,0.07);
-      transition: transform 0.3s, box-shadow 0.3s;
-      position: relative;
-      z-index: 2;
-    }
-
-    .spot-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 28px rgba(2,100,147,0.14);
-    }
-
-    .spot-photo {
-      width: 100%;
-      height: 180px;
-      background: #edf5f7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #8ca6af;
-      font-size: 14px;
-      letter-spacing: 2px;
-      overflow: hidden;
-    }
-
-    .spot-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .spot-info {
-      padding: 20px;
-    }
-
-    .spot-type {
-      display: inline-block;
-      color: var(--blue);
-      background: #e9f5f9;
-      padding: 5px 12px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .spot-info h3 {
-      color: var(--blue);
-      font-size: 19px;
-      font-weight: 900;
-      margin-bottom: 9px;
-    }
-
-    .spot-info p {
-      font-size: 14px;
-      line-height: 1.8;
-      color: #7a8a91;
-    }
-
-    .more {
-      display: block;
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: 15px;
-    }
-
-    /* 景點詳細介紹視窗 */
-    dialog {
-      width: min(560px, 90%);
-      max-height: 85vh;
-      overflow-y: auto;
-      border: none;
-      border-radius: 22px;
-      padding: 0;
-      margin: auto;
-      box-shadow: 0 15px 60px rgba(0,0,0,0.2);
-    }
-
-    dialog::backdrop {
-      background: rgba(20,43,53,0.55);
-      backdrop-filter: blur(3px);
-    }
-
-    .dialog-content {
-      padding: 35px;
-    }
-
-    .dialog-type {
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
-
-    .dialog-content h2 {
-      color: var(--blue);
-      font-size: 28px;
-      margin-bottom: 20px;
-    }
-
-    .dialog-content p {
-      color: #5e7078;
-      font-size: 16px;
-      line-height: 2;
-      white-space: pre-line;
-    }
-
-    .dialog-close {
-      display: block;
-      margin: 28px auto 0;
-      border: none;
-      background: var(--blue);
-      color: white;
-      padding: 11px 35px;
-      border-radius: 30px;
-      cursor: pointer;
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .dialog-close:hover {
-      background: var(--green);
-    }
-
-    /* 頁尾 */
-    footer {
-      position: relative;
-      z-index: 1;
-      background: var(--blue);
-      color: white;
-      text-align: center;
-      padding: 35px 20px;
-      line-height: 2;
-      font-size: 14px;
-    }
-
-    footer strong {
-      font-size: 20px;
-      letter-spacing: 2px;
-    }
-
-    /* 左右漂浮圓點 */
-    .dot {
-      position: fixed;
-      border-radius: 50%;
-      z-index: 0;
-      pointer-events: none;
-      animation: float 4s ease-in-out infinite;
-      transition: translate 0.35s ease-out;
-      will-change: transform, translate;
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-25px);
-      }
-    }
-
-    /* 平板 */
-    @media (max-width: 900px) {
-      nav {
-        padding: 0 4%;
-      }
-
-      .nav-links {
-        gap: 15px;
-      }
-
-      .nav-links a {
-        font-size: 13px;
-      }
-
-      #small-spots .spot-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .spot-grid {
-        gap: 18px;
-      }
-    }
-
-    /* 手機 */
-    @media (max-width: 600px) {
-      nav {
-        height: auto;
-        min-height: 70px;
-        padding: 14px 5%;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .logo {
-        font-size: 22px;
-      }
-
-      .nav-links {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 18px;
-      }
-
-      .nav-links a {
-        font-size: 12px;
-      }
-
-      section {
-        padding: 65px 6%;
-      }
-
-      #home {
-        min-height: 580px;
-      }
-
-      .home-title {
-        letter-spacing: 2px;
-      }
-
-      .home-subtitle {
-        font-size: 15px;
-      }
-
-      .home-description {
-        font-size: 14px;
-      }
-
-      .about-box {
-        padding: 28px 22px;
-      }
-
-      .about-box p {
-        font-size: 15px;
-      }
-
-      .spot-grid,
-      #small-spots .spot-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .spot-photo {
-        height: 130px;
-      }
-
-      .spot-info {
-        padding: 14px;
-      }
-
-      .spot-info h3 {
-        font-size: 16px;
-      }
-
-      .spot-info p {
-        font-size: 12px;
-      }
-
-      .spot-type {
-        font-size: 11px;
-      }
-
-      .dot {
-        opacity: 0.8;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .spot-grid,
-      #small-spots .spot-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基隆哪裡趣</title>
+
+<style>
+:root {
+  --blue: #026493;
+  --green: #86b649;
+  --light-blue: #2aabd5;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background: var(--white);
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* 導覽列 */
+header {
+  width: 100%;
+  height: 75px;
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #d9f0a8;
+  transform: translateY(-3px);
+}
+
+/* 背景圓點 */
+#dots-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float 4s ease-in-out infinite;
+  transition: translate 0.35s ease-out;
+  will-change: transform, translate;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-25px);
+  }
+}
+
+/* 主要內容 */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  padding: 100px 8%;
+  scroll-margin-top: 75px;
+}
+
+/* 首頁 */
+#home {
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: 55px;
+  padding-bottom: 80px;
+}
+
+.home-subtitle {
+  color: var(--blue);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+
+.characters {
+  width: min(700px, 85%);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.home-description {
+  margin-top: 35px;
+  color: #666;
+  font-size: 17px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+/* 區塊標題 */
+.section-title {
+  text-align: center;
+  color: var(--blue);
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #888;
+  font-size: 15px;
+  letter-spacing: 2px;
+  margin-bottom: 55px;
+}
+
+/* 專題介紹 */
+#about {
+  text-align: center;
+  padding-top: 90px;
+  padding-bottom: 110px;
+}
+
+.about-content {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 40px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 25px;
+  box-shadow: 0 8px 30px rgba(0, 70, 100, 0.08);
+  line-height: 2.2;
+  font-size: 17px;
+  color: #555;
+  text-align: left;
+}
+
+.about-highlight {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* 景點卡片 */
+.spot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.small-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.spot-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px rgba(0, 70, 100, 0.09);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid #edf2f4;
+}
+
+.spot-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0, 70, 100, 0.16);
+}
+
+.spot-photo {
+  width: 100%;
+  height: 180px;
+  background: #e9f3f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.spot-info {
+  padding: 20px;
+}
+
+.spot-number {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.spot-name {
+  color: var(--blue);
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.spot-more {
+  color: #999;
+  font-size: 13px;
+}
+
+/* 景點介紹視窗 */
+dialog {
+  width: min(550px, 90%);
+  max-height: 85vh;
+  margin: auto;
+  border: none;
+  border-radius: 22px;
+  padding: 0;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  background: rgba(0, 35, 55, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-content {
+  padding: 35px;
+  background: white;
+}
+
+.dialog-label {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.dialog-title {
+  color: var(--blue);
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.dialog-description {
+  color: #555;
+  font-size: 16px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.close-btn {
+  display: block;
+  margin: 30px auto 0;
+  padding: 11px 35px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  background: var(--green);
+}
+
+/* 頁尾 */
+footer {
+  position: relative;
+  z-index: 1;
+  background: var(--blue);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* 平板 */
+@media (max-width: 900px) {
+  .small-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .spot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  nav {
+    gap: 20px;
+  }
+}
+
+/* 手機 */
+@media (max-width: 600px) {
+  header {
+    height: 65px;
+    padding: 0 12px;
+    justify-content: center;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  section {
+    padding: 75px 6%;
+  }
+
+  #home {
+    min-height: 520px;
+  }
+
+  .home-subtitle {
+    font-size: 18px;
+  }
+
+  .characters {
+    width: 100%;
+  }
+
+  .home-description {
+    font-size: 14px;
+  }
+
+  .section-title {
+    font-size: 27px;
+  }
+
+  .spot-grid,
+  .small-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .spot-photo {
+    height: 120px;
+    font-size: 13px;
+  }
+
+  .spot-info {
+    padding: 14px;
+  }
+
+  .spot-name {
+    font-size: 16px;
+  }
+
+  .about-content {
+    padding: 25px;
+    font-size: 15px;
+  }
+
+  .dialog-content {
+    padding: 25px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- 導覽列 -->
+<!-- 背景圓點 -->
+<div id="dots-container"></div>
+
+<!-- 導覽列 -->
+<header>
   <nav>
-    <a href="#home" class="logo">基隆哪裡趣</a>
-
-    <div class="nav-links">
-      <a href="#home">首頁</a>
-      <a href="#about">專題簡介</a>
-      <a href="#big-spots">9大景點</a>
-      <a href="#small-spots">12小景點</a>
-    </div>
+    <a href="#home">首頁</a>
+    <a href="#about">專題簡介</a>
+    <a href="#big-spots">9大景點</a>
+    <a href="#small-spots">12小景點</a>
   </nav>
+</header>
 
-  <main>
+<main>
 
-    <!-- 首頁 -->
-    <section id="home">
-      <div class="home-tag">DISCOVER KEELUNG</div>
+  <!-- 首頁 -->
+  <section id="home">
 
-      <h1 class="home-title">基隆哪裡趣</h1>
+    <p class="home-subtitle">一起探索暖暖的美好日常</p>
 
-      <p class="home-subtitle">一起探索暖暖的美好日常</p>
+    <img
+      src="./assets/characters.png"
+      alt="基隆哪裡趣角色插畫"
+      class="characters"
+    >
 
-      <img
-        src="./assets/characters.png"
-        alt="基隆哪裡趣角色插畫"
-        class="characters"
-      >
+    <p class="home-description">
+      DISCOVER THE BEAUTY OF NUANNUAN
+    </p>
 
-      <p class="home-description">
-        從熟悉的街道出發，發現暖暖不一樣的風景。
-        跟著我們一起走進基隆暖暖，探索在地文化、特色景點與生活故事！
+  </section>
+
+  <!-- 專題簡介 -->
+  <section id="about">
+
+    <h2 class="section-title">專題簡介</h2>
+    <p class="section-subtitle">ABOUT OUR PROJECT</p>
+
+    <div class="about-content">
+      <p>
+        <span class="about-highlight">《基隆哪裡趣》</span>
+        以基隆暖暖為主題，透過紙本與數位導覽地圖，
+        整理在地特色景點，帶領大家認識這片土地。
       </p>
 
-      <a href="#about" class="start-button">開始探索</a>
-    </section>
+      <p>
+        從歷史建築、自然景觀到生活文化，
+        希望讓更多年輕族群用輕鬆有趣的方式，
+        發現暖暖不同的魅力。
+      </p>
 
-    <!-- 專題簡介 -->
-    <section id="about">
-      <div class="section-heading">
-        <div class="en">ABOUT OUR PROJECT</div>
-        <h2>專題簡介</h2>
-        <p>用不同的方式，發現暖暖的魅力。</p>
-      </div>
+      <p>
+        不只是看地圖，更希望透過實際探索，
+        讓每個人都能找到屬於自己的暖暖小旅行。
+      </p>
+    </div>
 
-      <div class="about-box">
-        <p>
-          《基隆哪裡趣》以基隆暖暖為主題，透過紙本與數位導覽地圖，
-          整理在地特色景點，帶領大家認識這片土地。
-          從歷史建築、自然景觀到生活文化，
-          希望讓更多年輕族群用輕鬆有趣的方式，
-          發現暖暖不同的魅力。
+  </section>
+
+  <!-- 9大景點 -->
+  <section id="big-spots">
+
+    <h2 class="section-title">9 大景點</h2>
+    <p class="section-subtitle">DISCOVER THE MAIN ATTRACTIONS</p>
+
+    <div class="spot-grid" id="big-grid"></div>
+
+  </section>
+
+  <!-- 12小景點 -->
+  <section id="small-spots">
+
+    <h2 class="section-title">12 小景點</h2>
+    <p class="section-subtitle">DISCOVER MORE HIDDEN GEMS</p>
+
+    <div class="spot-grid small-grid" id="small-grid"></div>
+
+  </section>
+
+</main>
+
+<!-- 頁尾 -->
+<footer>
+  <p>基隆哪裡趣｜一起探索暖暖的美好日常</p>
+</footer>
+
+<!-- 景點介紹視窗 -->
+<dialog id="spot-dialog">
+  <div class="dialog-content">
+    <p class="dialog-label" id="dialog-label"></p>
+    <h2 class="dialog-title" id="dialog-title"></h2>
+    <p class="dialog-description" id="dialog-description"></p>
+    <button class="close-btn" id="close-dialog">關閉介紹</button>
+  </div>
+</dialog>
+
+<script>
+
+/* =========================
+   景點資料
+========================= */
+
+const bigSpots = [
+  {
+    name: "安德宮",
+    description: "安德宮是暖暖在地的信仰場所之一。可以從廟宇的建築與周遭環境，認識地方的宗教文化及居民生活。"
+  },
+  {
+    name: "暖暖車站",
+    description: "暖暖車站是基隆暖暖的重要交通據點，也是許多人認識暖暖的起點。可以從車站周遭感受地方的生活氣息。"
+  },
+  {
+    name: "金山街口壁畫",
+    description: "金山街口壁畫以圖像裝飾街道空間，為日常街景增添色彩，也呈現地方特色與藝術美感。"
+  },
+  {
+    name: "基隆河壺穴",
+    description: "基隆河沿岸可觀察到特殊的壺穴地形。透過水流長時間的侵蝕作用，岩石逐漸形成不同形狀的凹洞，是認識自然地景的好地方。"
+  },
+  {
+    name: "雙生土地公廟",
+    description: "雙生土地公廟是暖暖具有地方特色的信仰景點，可以從廟宇的空間與祭祀文化，了解居民與土地之間的連結。"
+  },
+  {
+    name: "百年幫浦間",
+    description: "百年幫浦間留下了過去供水設施的歷史痕跡，能讓人認識早期地方的生活設備與基礎建設發展。"
+  },
+  {
+    name: "卸煤櫃遺址",
+    description: "卸煤櫃遺址記錄了過去地方產業與運輸發展的歷史，透過遺留下來的設施，可以想像當時的生活與工作景象。"
+  },
+  {
+    name: "親水公園",
+    description: "親水公園提供民眾親近自然與水域的空間，適合散步、休憩，也能感受暖暖自然環境的魅力。"
+  },
+  {
+    name: "過港路郵局",
+    description: "過港路郵局是地方生活的一部分，從日常郵務服務與周邊街景，可以看見暖暖居民的生活樣貌。"
+  }
+];
+
+const smallSpots = [
+  {
+    name: "龜潭",
+    description: "龜潭是暖暖具有自然特色的景點，可以觀察周遭環境與地景，感受當地自然景觀。"
+  },
+  {
+    name: "珍味香",
+    description: "珍味香是暖暖在地的特色店家，可以透過在地美食認識地方飲食文化與生活特色。"
+  },
+  {
+    name: "金山寺",
+    description: "金山寺是地方宗教文化的一部分，可以從寺廟建築與周遭環境，認識當地信仰與人文特色。"
+  },
+  {
+    name: "金山街古井",
+    description: "金山街古井保留了過去居民取水生活的記憶，可以藉由古井認識早期生活環境與用水方式。"
+  },
+  {
+    name: "福興宮",
+    description: "福興宮是地方信仰與居民生活的重要場所，呈現暖暖在地的宗教文化與歷史記憶。"
+  },
+  {
+    name: "暖壽山",
+    description: "暖壽山擁有自然景觀與山林環境，適合認識暖暖的地形特色，感受自然與地方的連結。"
+  },
+  {
+    name: "自來水公司",
+    description: "自來水公司相關設施與地方供水發展有關，可以從中認識日常用水背後的公共建設。"
+  },
+  {
+    name: "暖暖運動公園",
+    description: "暖暖運動公園是居民日常運動與休閒的空間，呈現地方生活與公共空間的特色。"
+  },
+  {
+    name: "景點壁畫",
+    description: "景點壁畫透過圖像與色彩妝點街道，讓藝術融入生活，也成為認識地方特色的視覺線索。"
+  },
+  {
+    name: "暖東苗園",
+    description: "暖東苗園可以從植物與自然環境認識地方生態，感受暖暖不同的綠意風景。"
+  },
+  {
+    name: "西勢水庫",
+    description: "西勢水庫與地方水資源及自然環境有關，可以認識水庫的功能與周遭地景特色。"
+  },
+  {
+    name: "暖暖希望森林",
+    description: "暖暖希望森林以自然綠地為特色，提供親近植物與休憩的空間，讓人感受地方的自然魅力。"
+  }
+];
+
+
+/* =========================
+   建立景點卡片
+========================= */
+
+function createSpotCards(spots, containerId, category) {
+
+  const container = document.getElementById(containerId);
+
+  spots.forEach((spot, index) => {
+
+    const card = document.createElement("article");
+    card.className = "spot-card";
+
+    card.innerHTML = `
+      <div class="spot-photo">景點照片</div>
+
+      <div class="spot-info">
+        <p class="spot-number">
+          ${category} ${String(index + 1).padStart(2, "0")}
         </p>
 
-        <div class="about-colors">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+        <h3 class="spot-name">${spot.name}</h3>
+
+        <p class="spot-more">點擊查看景點介紹 →</p>
       </div>
-    </section>
+    `;
 
-    <!-- 9大景點 -->
-    <section id="big-spots" class="spot-section">
-      <div class="section-heading">
-        <div class="en">MUST VISIT</div>
-        <h2>9 大景點</h2>
-        <p>走訪暖暖特色景點，認識地方的歷史與風景。</p>
-      </div>
+    card.addEventListener("click", () => {
+      openSpotDialog(spot, category);
+    });
 
-      <div class="spot-grid" id="bigSpotGrid"></div>
-    </section>
+    container.appendChild(card);
 
-    <!-- 12小景點 -->
-    <section id="small-spots" class="spot-section">
-      <div class="section-heading">
-        <div class="en">HIDDEN PLACES</div>
-        <h2>12 小景點</h2>
-        <p>探索藏在街道與日常裡的小小驚喜。</p>
-      </div>
+  });
 
-      <div class="spot-grid" id="smallSpotGrid"></div>
-    </section>
+}
 
-  </main>
 
-  <!-- 頁尾 -->
-  <footer>
-    <strong>基隆哪裡趣</strong>
-    <p>一起探索基隆暖暖，發現生活中的美好。</p>
-    <p>KEELUNG · NUANNUAN</p>
-  </footer>
+/* =========================
+   開啟景點介紹
+========================= */
 
-  <!-- 景點詳細介紹視窗 -->
-  <dialog id="spotDialog">
-    <div class="dialog-content">
-      <div class="dialog-type" id="dialogType"></div>
-      <h2 id="dialogTitle"></h2>
-      <p id="dialogDescription"></p>
-      <button class="dialog-close" id="dialogClose">關閉介紹</button>
-    </div>
-  </dialog>
+const dialog = document.getElementById("spot-dialog");
 
-  <script>
-    /* =========================
-       21 個景點資料
-    ========================= */
+function openSpotDialog(spot, category) {
 
-    const bigSpots = [
-      {
-        name: "安德宮",
-        description: "安德宮是暖暖在地的信仰與生活文化據點。走訪廟宇，可以從建築裝飾、祭祀活動與周遭環境，認識地方居民長久以來的信仰生活。"
-      },
-      {
-        name: "暖暖車站",
-        description: "暖暖車站是連結地方生活的重要交通據點。搭乘火車來到這裡，可以從車站周邊出發，慢慢探索暖暖的街道、景點與日常風景。"
-      },
-      {
-        name: "金山街口壁畫",
-        description: "街口壁畫為日常街景增添色彩，也讓經過的人能透過圖像感受地方特色。走近欣賞畫面細節，發現街道中值得停留的小風景。"
-      },
-      {
-        name: "基隆河壺穴",
-        description: "基隆河沿岸可以觀察到自然水流長期作用所形成的地形景觀。壺穴是河流侵蝕作用留下的自然痕跡，也展現了水與岩石之間的變化。"
-      },
-      {
-        name: "雙生土地公廟",
-        description: "土地公廟是地方信仰與居民生活的一部分。透過廟宇的空間、外觀與周遭環境，可以了解在地居民對土地的情感與傳統信仰文化。"
-      },
-      {
-        name: "百年幫浦間",
-        description: "幫浦間記錄了地方早期水利與生活設施的發展。透過這處歷史空間，可以認識過去居民如何運用設備與技術，滿足日常生活的用水需求。"
-      },
-      {
-        name: "卸煤櫃遺址",
-        description: "卸煤櫃遺址保留了地方產業與交通發展的歷史痕跡。從遺址的設施與周遭環境，可以想像過去物資運輸與地方產業活動的樣貌。"
-      },
-      {
-        name: "親水公園",
-        description: "親水公園提供民眾接近水域與自然環境的空間。來到這裡，可以沿著周邊步道散步、欣賞景色，感受暖暖與水環境之間的連結。"
-      },
-      {
-        name: "過港路郵局",
-        description: "郵局是地方日常生活中熟悉的公共服務空間。透過街道與郵局周邊的環境，可以觀察暖暖居民的生活樣貌與地方街區特色。"
-      }
-    ];
+  document.getElementById("dialog-label").textContent = category;
+  document.getElementById("dialog-title").textContent = spot.name;
+  document.getElementById("dialog-description").textContent = spot.description;
 
-    const smallSpots = [
-      {
-        name: "龜潭",
-        description: "龜潭是暖暖值得走訪的地方景點。來到這裡，可以觀察周遭自然環境與水域景色，感受地方環境所呈現的不同風貌。"
-      },
-      {
-        name: "珍味香",
-        description: "珍味香是暖暖在地值得認識的店家。走訪地方店家，不只能品嚐在地滋味，也能從日常飲食中感受地方生活與人情味。"
-      },
-      {
-        name: "金山寺",
-        description: "金山寺是地方宗教文化的一部分。走訪寺院，可以觀察建築空間與周遭環境，感受傳統信仰在地方生活中的角色。"
-      },
-      {
-        name: "金山街古井",
-        description: "古井記錄了過去居民取水與生活的歷史。透過這處生活遺跡，可以認識早期聚落的用水方式，以及地方環境隨時間產生的變化。"
-      },
-      {
-        name: "福興宮",
-        description: "福興宮是地方居民重要的信仰場所。廟宇不只是祭祀空間，也承載著居民的生活記憶與地方文化。"
-      },
-      {
-        name: "暖壽山",
-        description: "暖壽山提供親近自然、欣賞周遭景色的機會。沿途可以留意自然環境的變化，感受暖暖山林與聚落之間的關係。"
-      },
-      {
-        name: "自來水公司",
-        description: "自來水設施與地方生活息息相關。從水資源的管理與供應，可以進一步認識日常用水背後的公共建設與地方發展。"
-      },
-      {
-        name: "暖暖運動公園",
-        description: "暖暖運動公園是居民休閒與活動的空間。無論散步、運動或與朋友相聚，都能在這裡感受地方日常生活的活力。"
-      },
-      {
-        name: "景點壁畫",
-        description: "壁畫透過圖像為街道增添特色，也讓地方故事有了不同的呈現方式。可以仔細觀察畫面中的色彩、角色與圖案，發現創作細節。"
-      },
-      {
-        name: "暖東苗園",
-        description: "暖東苗園可以從植物與自然環境的角度認識暖暖。透過觀察不同植物，感受綠意與地方環境所帶來的生活魅力。"
-      },
-      {
-        name: "西勢水庫",
-        description: "水庫是重要的水資源設施，也與周遭自然環境緊密相連。走訪時可以欣賞水域景觀，認識水資源保存的重要性。"
-      },
-      {
-        name: "暖暖希望森林",
-        description: "暖暖希望森林是一處可以感受自然綠意的地方。透過走入森林環境，放慢腳步觀察植物與周遭景色，發現暖暖的自然魅力。"
-      }
-    ];
+  dialog.showModal();
 
-    /* =========================
-       建立景點卡片
-    ========================= */
+}
 
-    function createSpotCards(spots, containerId, type) {
-      const container = document.getElementById(containerId);
+document.getElementById("close-dialog").addEventListener("click", () => {
+  dialog.close();
+});
 
-      spots.forEach((spot, index) => {
-        const card = document.createElement("article");
-        card.className = "spot-card";
 
-        card.innerHTML = `
-          <div class="spot-photo">
-            <span>景點照片 ${index + 1}</span>
-          </div>
+/* 點擊視窗外關閉 */
+dialog.addEventListener("click", (event) => {
 
-          <div class="spot-info">
-            <span class="spot-type">${type}</span>
-            <h3>${spot.name}</h3>
-            <p>${spot.description.slice(0, 42)}...</p>
-            <span class="more">查看詳細介紹 →</span>
-          </div>
-        `;
+  if (event.target === dialog) {
+    dialog.close();
+  }
 
-        card.addEventListener("click", () => {
-          openSpotDialog(spot, type);
-        });
+});
 
-        container.appendChild(card);
-      });
+
+/* 建立21個景點 */
+createSpotCards(bigSpots, "big-grid", "9大景點");
+createSpotCards(smallSpots, "small-grid", "12小景點");
+
+
+/* =========================
+   30顆背景圓點
+========================= */
+
+const dotSettings = [
+
+  // 左側15顆
+  {side:"left", x:-3, y:5, size:82, color:"#026493"},
+  {side:"left", x:12, y:12, size:38, color:"#86b649"},
+  {side:"left", x:5, y:20, size:65, color:"#2aabd5"},
+  {side:"left", x:21, y:28, size:30, color:"#86b649"},
+  {side:"left", x:-2, y:38, size:75, color:"#026493"},
+  {side:"left", x:11, y:46, size:48, color:"#86b649"},
+  {side:"left", x:23, y:55, size:58, color:"#2aabd5"},
+  {side:"left", x:4, y:65, size:68, color:"#026493"},
+  {side:"left", x:17, y:74, size:34, color:"#86b649"},
+  {side:"left", x:-3, y:85, size:88, color:"#2aabd5"},
+  {side:"left", x:9, y:94, size:45, color:"#026493"},
+  {side:"left", x:25, y:18, size:28, color:"#2aabd5"},
+  {side:"left", x:15, y:35, size:55, color:"#86b649"},
+  {side:"left", x:6, y:82, size:40, color:"#2aabd5"},
+  {side:"left", x:22, y:91, size:62, color:"#026493"},
+
+  // 右側15顆
+  {side:"right", x:-3, y:8, size:85, color:"#2aabd5"},
+  {side:"right", x:12, y:15, size:40, color:"#86b649"},
+  {side:"right", x:5, y:24, size:68, color:"#026493"},
+  {side:"right", x:21, y:32, size:30, color:"#86b649"},
+  {side:"right", x:-2, y:42, size:78, color:"#2aabd5"},
+  {side:"right", x:11, y:50, size:46, color:"#026493"},
+  {side:"right", x:23, y:59, size:60, color:"#86b649"},
+  {side:"right", x:4, y:68, size:65, color:"#2aabd5"},
+  {side:"right", x:17, y:77, size:36, color:"#026493"},
+  {side:"right", x:-3, y:88, size:90, color:"#86b649"},
+  {side:"right", x:9, y:96, size:48, color:"#2aabd5"},
+  {side:"right", x:25, y:20, size:28, color:"#026493"},
+  {side:"right", x:15, y:37, size:54, color:"#86b649"},
+  {side:"right", x:6, y:84, size:42, color:"#026493"},
+  {side:"right", x:22, y:93, size:62, color:"#2aabd5"}
+
+];
+
+
+/* 產生圓點 */
+const dotsContainer = document.getElementById("dots-container");
+
+dotSettings.forEach((settings, index) => {
+
+  const dot = document.createElement("div");
+
+  dot.className = "dot";
+
+  dot.style.width = settings.size + "px";
+  dot.style.height = settings.size + "px";
+  dot.style.backgroundColor = settings.color;
+  dot.style.top = settings.y + "vh";
+
+  if (settings.side === "left") {
+    dot.style.left = settings.x + "vw";
+  } else {
+    dot.style.right = settings.x + "vw";
+  }
+
+  dot.style.animationDelay = (index * -0.25) + "s";
+
+  dotsContainer.appendChild(dot);
+
+});
+
+
+/* =========================
+   滑鼠靠近圓點時閃躲
+========================= */
+
+document.addEventListener("mousemove", (event) => {
+
+  const dots = document.querySelectorAll(".dot");
+
+  dots.forEach((dot) => {
+
+    const rect = dot.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const distanceX = event.clientX - centerX;
+    const distanceY = event.clientY - centerY;
+
+    const distance = Math.sqrt(
+      distanceX * distanceX + distanceY * distanceY
+    );
+
+    if (distance < 150) {
+
+      const moveX = -distanceX / 150 * 28;
+      const moveY = -distanceY / 150 * 28;
+
+      dot.style.translate = `${moveX}px ${moveY}px`;
+
+    } else {
+
+      dot.style.translate = "0px 0px";
+
     }
 
-    /* =========================
-       開啟詳細介紹
-    ========================= */
+  });
 
-    const spotDialog = document.getElementById("spotDialog");
+});
 
-    function openSpotDialog(spot, type) {
-      document.getElementById("dialogType").textContent = type;
-      document.getElementById("dialogTitle").textContent = spot.name;
-      document.getElementById("dialogDescription").textContent = spot.description;
-
-      spotDialog.showModal();
-    }
-
-    document.getElementById("dialogClose").addEventListener("click", () => {
-      spotDialog.close();
-    });
-
-    spotDialog.addEventListener("click", (event) => {
-      if (event.target === spotDialog) {
-        spotDialog.close();
-      }
-    });
-
-    createSpotCards(bigSpots, "bigSpotGrid", "9 大景點");
-    createSpotCards(smallSpots, "smallSpotGrid", "12 小景點");
-
-    /* =========================
-       30 顆裝飾圓點
-       左右各15顆
-       從邊緣延伸到畫面約1/3
-    ========================= */
-
-    const dotSettings = [
-
-      // 左側15顆
-      {side:"left", x:-3,  y:5,  size:82, color:"#026493"},
-      {side:"left", x:15,  y:12, size:38, color:"#86b649"},
-      {side:"left", x:6,   y:20, size:65, color:"#2aabd5"},
-      {side:"left", x:25,  y:28, size:30, color:"#86b649"},
-      {side:"left", x:-2,  y:38, size:75, color:"#026493"},
-      {side:"left", x:13,  y:46, size:48, color:"#86b649"},
-      {side:"left", x:29,  y:55, size:58, color:"#2aabd5"},
-      {side:"left", x:4,   y:65, size:68, color:"#026493"},
-      {side:"left", x:21,  y:74, size:34, color:"#86b649"},
-      {side:"left", x:-3,  y:85, size:88, color:"#2aabd5"},
-      {side:"left", x:11,  y:94, size:45, color:"#026493"},
-      {side:"left", x:32,  y:18, size:28, color:"#2aabd5"},
-      {side:"left", x:18,  y:35, size:55, color:"#86b649"},
-      {side:"left", x:7,   y:82, size:40, color:"#2aabd5"},
-      {side:"left", x:27,  y:91, size:62, color:"#026493"},
-
-      // 右側15顆
-      {side:"right", x:-3,  y:8,  size:85, color:"#2aabd5"},
-      {side:"right", x:15,  y:15, size:40, color:"#86b649"},
-      {side:"right", x:6,   y:24, size:68, color:"#026493"},
-      {side:"right", x:25,  y:32, size:30, color:"#86b649"},
-      {side:"right", x:-2,  y:42, size:78, color:"#2aabd5"},
-      {side:"right", x:13,  y:50, size:46, color:"#026493"},
-      {side:"right", x:29,  y:59, size:60, color:"#86b649"},
-      {side:"right", x:4,   y:68, size:65, color:"#2aabd5"},
-      {side:"right", x:21,  y:77, size:36, color:"#026493"},
-      {side:"right", x:-3,  y:88, size:90, color:"#86b649"},
-      {side:"right", x:11,  y:96, size:48, color:"#2aabd5"},
-      {side:"right", x:32,  y:20, size:28, color:"#026493"},
-      {side:"right", x:18,  y:37, size:54, color:"#86b649"},
-      {side:"right", x:7,   y:84, size:42, color:"#026493"},
-      {side:"right", x:27,  y:93, size:62, color:"#2aabd5"}
-
-    ];
-
-    const dotContainer = document.createDocumentFragment();
-
-    dotSettings.forEach((settings, index) => {
-      const dot = document.createElement("div");
-
-      dot.className = "dot";
-      dot.style.width = settings.size + "px";
-      dot.style.height = settings.size + "px";
-      dot.style.backgroundColor = settings.color;
-      dot.style.top = settings.y + "%";
-
-      if (settings.side === "left") {
-        dot.style.left = settings.x + "vw";
-      } else {
-        dot.style.right = settings.x + "vw";
-      }
-
-      dot.style.animationDuration =
-        (3.5 + (index % 5) * 0.6) + "s";
-
-      dot.style.animationDelay =
-        -(index % 7) * 0.4 + "s";
-
-      dotContainer.appendChild(dot);
-    });
-
-    document.body.appendChild(dotContainer);
-
-    /* =========================
-       滑鼠靠近圓點時閃躲
-    ========================= */
-
-    document.addEventListener("mousemove", (event) => {
-      const dots = document.querySelectorAll(".dot");
-
-      dots.forEach((dot) => {
-        const rect = dot.getBoundingClientRect();
-
-        const dotX = rect.left + rect.width / 2;
-        const dotY = rect.top + rect.height / 2;
-
-        const distanceX = event.clientX - dotX;
-        const distanceY = event.clientY - dotY;
-
-        const distance = Math.sqrt(
-          distanceX * distanceX + distanceY * distanceY
-        );
-
-        if (distance < 130) {
-          const moveX = -distanceX / distance * 22;
-          const moveY = -distanceY / distance * 22;
-
-          dot.style.translate = `${moveX}px ${moveY}px`;
-        } else {
-          dot.style.translate = "0 0";
-        }
-      });
-    });
-  </script>
+</script>
 
 </body>
 </html>
