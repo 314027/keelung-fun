@@ -608,7 +608,9 @@ function createSpotCards(spots, containerId, category) {
     card.className = "spot-card";
 
     card.innerHTML = `
-      <div class="spot-photo">景點照片</div>
+      <div class="spot-photo">
+<img src="${spot.image}" alt="${spot.name}">
+          </div>
 
       <div class="spot-info">
         <p class="spot-number">
@@ -642,7 +644,7 @@ function openSpotDialog(spot, category) {
 
   document.getElementById("dialog-label").textContent = category;
   document.getElementById("dialog-title").textContent = spot.name;
-  document.getElementById("dialog-description").textContent = spot.description;
+  document.getElementById("dialog-description").textContent = spot.detail;
 
   dialog.showModal();
 
