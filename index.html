@@ -7,9 +7,9 @@
 
   <style>
     :root {
-      --blue: #026493;
-      --green: #86b649;
-      --light-blue: #2aabd5;
+      --blue: #08749A;
+      --green: #79A94B;
+      --light-blue: #A4D5E3;
       --white: #ffffff;
       --dark: #263943;
     }
@@ -107,29 +107,36 @@
       margin-bottom: 15px;
     }
 
-    .home-title {
-      color: var(--blue);
-      font-size: clamp(38px, 6vw, 70px);
-      font-weight: 900;
-      letter-spacing: 5px;
-      margin-bottom: 12px;
+    .home-visual {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
     }
 
-    .home-subtitle {
-      font-size: 19px;
-      color: #647780;
-      letter-spacing: 3px;
-      margin-bottom: 25px;
+    .title-image {
+      width: min(560px, 78%);
+      max-height: 190px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 12px;
     }
 
     .characters {
       width: min(620px, 85%);
       max-height: 400px;
       object-fit: contain;
-      margin: 5px auto 25px;
+      margin: 0 auto -8px;
       display: block;
-      position: relative;
-      z-index: 2;
+    }
+
+    .home-subtitle {
+      font-size: 19px;
+      color: var(--green);
+      letter-spacing: 3px;
+      margin: 8px 0 25px;
     }
 
     .home-description {
@@ -234,6 +241,67 @@
       background: var(--light-blue);
     }
 
+    /* 介紹暖暖：左側行政區示意圖、右側文字 */
+    #introduce-nuannuan {
+      padding-top: 75px;
+      padding-bottom: 100px;
+    }
+
+    .nuannuan-intro-layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(35px, 6vw, 75px);
+    }
+
+    .district-map-card {
+      background: #f4fafb;
+      border: 1px solid #dceef2;
+      border-radius: 28px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(2,100,147,0.07);
+    }
+
+    .district-map-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .district-map-caption {
+      text-align: center;
+      color: #82949a;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .nuannuan-intro-text h2 {
+      color: var(--blue);
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+
+    .nuannuan-intro-text p {
+      color: #586c75;
+      font-size: 17px;
+      line-height: 2.2;
+      text-align: justify;
+    }
+
+    .nuannuan-intro-text .intro-mark {
+      width: 62px;
+      height: 5px;
+      border-radius: 8px;
+      background: var(--green);
+      margin-bottom: 22px;
+    }
+
     /* 景點區 */
     .spot-section {
       padding-top: 70px;
@@ -325,13 +393,13 @@
       margin-top: 15px;
     }
 
-    /* 景點詳細介紹視窗 */
+    /* 景點詳細介紹視窗：左圖右文 */
     dialog {
-      width: min(560px, 90%);
+      width: min(850px, 90%);
       max-height: 85vh;
       overflow-y: auto;
       border: none;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 0;
       margin: auto;
       box-shadow: 0 15px 60px rgba(0,0,0,0.2);
@@ -342,8 +410,33 @@
       backdrop-filter: blur(3px);
     }
 
+    .dialog-layout {
+      display: flex;
+      align-items: stretch;
+      gap: 30px;
+      padding: 28px;
+    }
+
+    .dialog-image {
+      width: 42%;
+      min-height: 350px;
+      flex-shrink: 0;
+    }
+
+    .dialog-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 350px;
+      object-fit: cover;
+      border-radius: 18px;
+      background: #edf5f7;
+    }
+
     .dialog-content {
-      padding: 35px;
+      flex: 1;
+      min-width: 0;
+      padding: 15px 5px;
     }
 
     .dialog-type {
@@ -351,7 +444,7 @@
       font-size: 13px;
       font-weight: 900;
       letter-spacing: 2px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .dialog-content h2 {
@@ -362,14 +455,14 @@
 
     .dialog-content p {
       color: #5e7078;
-      font-size: 16px;
+      font-size: 15px;
       line-height: 2;
       white-space: pre-line;
     }
 
     .dialog-close {
       display: block;
-      margin: 28px auto 0;
+      margin: 28px 0 0;
       border: none;
       background: var(--blue);
       color: white;
@@ -478,8 +571,27 @@
         min-height: 580px;
       }
 
-      .home-title {
-        letter-spacing: 2px;
+      .title-image {
+        width: min(440px, 92%);
+        max-height: 145px;
+      }
+
+      .nuannuan-intro-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .district-map-card {
+        padding: 16px;
+      }
+
+      .nuannuan-intro-text h2 {
+        font-size: 34px;
+        margin-bottom: 15px;
+      }
+
+      .nuannuan-intro-text p {
+        font-size: 15px;
       }
 
       .home-subtitle {
@@ -524,8 +636,33 @@
         font-size: 11px;
       }
 
+      .dialog-layout {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+      }
+
+      .dialog-image {
+        width: 100%;
+        height: 200px;
+        min-height: 200px;
+      }
+
+      .dialog-image img {
+        height: 200px;
+        min-height: 200px;
+      }
+
+      .dialog-content {
+        padding: 5px;
+      }
+
+      .dialog-content h2 {
+        font-size: 24px;
+      }
+
       .dot {
-        opacity: 0.8;
+        opacity: 0.45;
       }
     }
 
@@ -547,6 +684,7 @@
     <div class="nav-links">
       <a href="#home">首頁</a>
       <a href="#about">專題簡介</a>
+      <a href="#introduce-nuannuan">介紹暖暖</a>
       <a href="#big-spots">9大景點</a>
       <a href="#small-spots">12小景點</a>
     </div>
@@ -556,12 +694,19 @@
 
     <!-- 首頁 -->
     <section id="home">
-     
-      <img
-        src="./assets/characters.png"
-        alt="基隆哪裡趣角色插畫"
-        class="characters"
-      >
+      <div class="home-visual">
+        <img
+          src="./assets/字體3-複製.png"
+          alt="基隆哪裡趣標題字體圖"
+          class="title-image"
+        >
+        <img
+          src="./assets/characters.png"
+          alt="基隆哪裡趣角色插畫"
+          class="characters"
+        >
+        <p class="home-subtitle">一起探索暖暖的美好</p>
+      </div>
 
       <p class="home-description">
         從熟悉的街道出發，發現暖暖不一樣的風景。
@@ -592,6 +737,30 @@
           <span></span>
           <span></span>
           <span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 介紹暖暖：基隆市行政區示意圖 -->
+    <section id="introduce-nuannuan">
+      <div class="section-heading">
+        <div class="en">ABOUT NUANNUAN</div>
+        <h2>介紹暖暖</h2>
+        <p>從基隆市的行政區位置，認識暖暖所在的地方。</p>
+      </div>
+
+      <div class="nuannuan-intro-layout">
+        <div class="district-map-card">
+          <img src="./assets/Kl_nn.png" alt="基隆市行政區位置圖，暖暖區以藍色標示">
+          <div class="district-map-caption">基隆市行政區位置圖</div>
+        </div>
+
+        <div class="nuannuan-intro-text">
+          <div class="intro-mark"></div>
+          <h2>暖暖區</h2>
+          <p>
+            位於臺灣基隆市最南端，其名稱源自平埔族凱達格蘭族「Nana」社，漢人移墾後轉音為「暖暖」。臺灣最早設置現代化都市水源地的地方，結合了百年歷史古蹟、壺穴峽谷生態與純樸山城風情。
+          </p>
         </div>
       </div>
     </section>
@@ -629,11 +798,16 @@
 
   <!-- 景點詳細介紹視窗 -->
   <dialog id="spotDialog">
-    <div class="dialog-content">
-      <div class="dialog-type" id="dialogType"></div>
-      <h2 id="dialogTitle"></h2>
-      <p id="dialogDescription"></p>
-      <button class="dialog-close" id="dialogClose">關閉介紹</button>
+    <div class="dialog-layout">
+      <div class="dialog-image">
+        <img id="dialogImage" src="" alt="景點照片">
+      </div>
+      <div class="dialog-content">
+        <div class="dialog-type" id="dialogType"></div>
+        <h2 id="dialogTitle"></h2>
+        <p id="dialogDescription"></p>
+        <button class="dialog-close" id="dialogClose">關閉介紹</button>
+      </div>
     </div>
   </dialog>
 
@@ -755,10 +929,10 @@
         detail: "這幅壁畫由基隆市政府規劃設計，以俯瞰地圖視角把運動場、公園設施、山海地景與居民日常畫上牆面，透過圖像為街道增添特色。"
       },
       {
-        name: "暖暖吊橋",
+        name: "暖東苗園",
         image: "./images/暖東苗圃.JPG",
-        overview: "串聯「暖暖運動公園」與「暖東苗圃」的景觀人行吊橋。",
-        detail: "採玻璃纖維等結構打造，融入暖暖早期礦業記憶，整體採「外圓內方」概念，圓形通道呼應礦坑坑道，兩端高聳基座則常被聯想為礦工帽燈光或指引方向的柱體，局部也融入基隆市鳥黑鳶元素。"
+        overview: "低海拔天然闊葉林與生態教育基地。",
+        detail: "暖東苗園擁有高濕、多雨的氣候特色，因此孕育出豐富的動植物生態，甚至有超過 300 餘種植物、200 餘種蝴蝶。"
       },
       {
         name: "西勢水庫",
@@ -820,6 +994,10 @@
       document.getElementById("dialogType").textContent = type;
       document.getElementById("dialogTitle").textContent = spot.name;
       document.getElementById("dialogDescription").textContent = spot.detail;
+
+      const dialogImage = document.getElementById("dialogImage");
+      dialogImage.src = spot.image;
+      dialogImage.alt = spot.name;
 
       spotDialog.showModal();
     }
@@ -887,8 +1065,9 @@ const dotSettings = [
       const dot = document.createElement("div");
 
       dot.className = "dot";
-      dot.style.width = settings.size + "px";
-      dot.style.height = settings.size + "px";
+      dot.style.width = (settings.size * 0.58) + "px";
+      dot.style.height = (settings.size * 0.58) + "px";
+      dot.style.opacity = "0.45";
       dot.style.backgroundColor = settings.color;
       dot.style.top = settings.y + "%";
 
