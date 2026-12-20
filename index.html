@@ -165,6 +165,138 @@
       transform: translateY(-4px);
     }
 
+    /* 吉祥物導覽 */
+    .home-guide {
+      width: min(650px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 12px auto 0;
+    }
+
+    .home-mascot {
+      width: 150px;
+      max-height: 175px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .mascot-dialog {
+      position: relative;
+      background: #f4fafb;
+      border: 2px solid #dceef2;
+      border-radius: 22px;
+      padding: 20px 22px;
+      color: #526a73;
+      line-height: 1.9;
+      text-align: left;
+      box-shadow: 0 7px 20px rgba(2,100,147,0.07);
+    }
+
+    .mascot-dialog::before {
+      content: "";
+      position: absolute;
+      left: -11px;
+      top: 34px;
+      width: 18px;
+      height: 18px;
+      background: #f4fafb;
+      border-left: 2px solid #dceef2;
+      border-bottom: 2px solid #dceef2;
+      transform: rotate(45deg);
+    }
+
+    .mascot-name {
+      display: block;
+      color: var(--blue);
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .home-start-button {
+      display: none;
+      margin-top: 12px;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .home-start-button.show {
+      display: inline-block;
+      animation: buttonAppear 0.5s ease both;
+    }
+
+    @keyframes buttonAppear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .map-guide {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .map-guide .district-map-card {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .stone-guide {
+      width: 250px;
+      flex: 0 0 250px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stone-guide img {
+      width: 105px;
+      max-height: 150px;
+      object-fit: contain;
+      display: block;
+      flex: 0 0 105px;
+    }
+
+    .stone-guide .mascot-dialog {
+      flex: 1;
+      padding: 12px 13px;
+      font-size: 13px;
+      text-align: left;
+      border-radius: 17px;
+    }
+
+
+    .mascot-recommendation {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 18px 28px;
+      margin: 4px 0 10px;
+      background: #f4fafb;
+      border: 1px solid #dceef2;
+      border-radius: 24px;
+    }
+
+    .mascot-recommendation img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .mascot-recommendation .mascot-dialog {
+      max-width: 520px;
+      background: white;
+    }
+
+    .mascot-recommendation .mascot-dialog::before {
+      background: white;
+    }
+
     /* 區塊標題 */
     .section-heading {
       text-align: center;
@@ -571,6 +703,59 @@
         min-height: 580px;
       }
 
+      .home-guide {
+        gap: 8px;
+        align-items: flex-end;
+      }
+
+      .home-mascot {
+        width: 112px;
+        max-height: 135px;
+      }
+
+      .mascot-dialog {
+        padding: 13px 15px;
+        font-size: 13px;
+      }
+
+      .map-guide {
+        flex-direction: column;
+      }
+
+      .stone-guide {
+        width: 100%;
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .stone-guide img {
+        width: 100px;
+        max-height: 115px;
+        flex: 0 0 100px;
+      }
+
+
+      .stone-guide .mascot-dialog {
+        flex: 1;
+      }
+
+      .mascot-recommendation {
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .mascot-recommendation img {
+        width: 82px;
+        height: 92px;
+      }
+
+      .mascot-recommendation .mascot-dialog {
+        padding: 12px;
+        font-size: 12px;
+      }
+
       .title-image {
         width: min(440px, 92%);
         max-height: 145px;
@@ -713,7 +898,14 @@
         跟著我們一起走進基隆暖暖，探索在地文化、特色景點與生活故事！
       </p>
 
-      <a href="#about" class="start-button">開始探索</a>
+      <div class="home-guide" aria-live="polite">
+        <img src="./assets/G.png" alt="蕨蕨吉祥物" class="home-mascot">
+        <div class="mascot-dialog">
+          <span class="mascot-name">蕨蕨</span>
+          <p id="juejueMessage"></p>
+          <a href="#about" class="start-button home-start-button" id="homeStartButton">開始探索</a>
+        </div>
+      </div>
     </section>
 
     <!-- 專題簡介 -->
@@ -750,9 +942,18 @@
       </div>
 
       <div class="nuannuan-intro-layout">
-        <div class="district-map-card">
-          <img src="./assets/Kl_nn.png" alt="基隆市行政區位置圖，暖暖區以藍色標示">
-          <div class="district-map-caption">基隆市行政區位置圖</div>
+        <div class="map-guide">
+          <div class="district-map-card">
+            <img src="./assets/Kl_nn.png" alt="基隆市行政區位置圖，暖暖區以藍色標示">
+            <div class="district-map-caption">基隆市行政區位置圖</div>
+          </div>
+          <div class="stone-guide">
+            <img src="./assets/S.png" alt="石石吉祥物">
+            <div class="mascot-dialog">
+              <span class="mascot-name">石石</span>
+              <p id="shishiMessage"></p>
+            </div>
+          </div>
         </div>
 
         <div class="nuannuan-intro-text">
@@ -981,6 +1182,26 @@
         });
 
         container.appendChild(card);
+
+        // 每介紹四個景點，讓 W 吉祥物出來推薦一次
+        if ((index + 1) % 4 === 0 && index < spots.length - 1) {
+          const recommendation = document.createElement("div");
+          recommendation.className = "mascot-recommendation";
+          const messages = type === "9 大景點"
+            ? ["這幾個地方各有特色，繼續往下看看，還有更多暖暖的小故事！", "走訪完這些景點後，也別忘了留意沿途的風景喔！"]
+            : ["這些藏在街區裡的小地方，也有值得慢慢發現的故事！", "旅行不一定要走很遠，巷弄裡也藏著暖暖的魅力！"];
+          const message = messages[Math.floor(index / 4) % messages.length];
+          recommendation.innerHTML = `
+            <img src="./assets/w.png" alt="景點推薦吉祥物">
+            <div class="mascot-dialog">
+              <span class="mascot-name">淼淼</span>
+              <p class="miaomiao-message"></p>
+            </div>
+          `;
+          container.appendChild(recommendation);
+          const miaomiaoMessage = recommendation.querySelector(".miaomiao-message");
+          typeWhenVisible(miaomiaoMessage, message, 55);
+        }
       });
     }
 
@@ -1014,6 +1235,58 @@
 
     createSpotCards(bigSpots, "bigSpotGrid", "9 大景點");
     createSpotCards(smallSpots, "smallSpotGrid", "12 小景點");
+
+    // 三隻吉祥物共用逐字顯示效果
+    function typeText(element, text, speed = 65, onComplete) {
+      if (!element) return;
+      let index = 0;
+      element.textContent = "";
+
+      function writeNextCharacter() {
+        if (index < text.length) {
+          element.textContent += text.charAt(index);
+          index += 1;
+          window.setTimeout(writeNextCharacter, speed);
+        } else if (typeof onComplete === "function") {
+          onComplete();
+        }
+      }
+
+      writeNextCharacter();
+    }
+
+    // 元素進入畫面時才開始逐字顯示，避免還沒看到角色就先播完
+    function typeWhenVisible(element, text, speed = 65, onComplete) {
+      if (!element) return;
+
+      if (!("IntersectionObserver" in window)) {
+        typeText(element, text, speed, onComplete);
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            observer.unobserve(element);
+            typeText(element, text, speed, onComplete);
+          }
+        });
+      }, { threshold: 0.35 });
+
+      observer.observe(element);
+    }
+
+    // 首頁：蕨蕨先說完歡迎詞，再顯示開始探索按鈕
+    const welcomeText = "你好！我是蕨蕨，你準備好和我們一起探索暖暖了嗎？";
+    const welcomeElement = document.getElementById("juejueMessage");
+    const startButton = document.getElementById("homeStartButton");
+    typeText(welcomeElement, welcomeText, 75, () => {
+      startButton.classList.add("show");
+    });
+
+    // 介紹暖暖：石石的介紹也逐字出現
+    const shishiMessage = document.getElementById("shishiMessage");
+    typeWhenVisible(shishiMessage, "嗨！我是石石，讓我來向你介紹暖暖區這個地方。", 65);
 
     /* =========================
        30 顆裝飾圓點
