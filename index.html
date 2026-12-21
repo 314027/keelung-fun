@@ -22,7 +22,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 42px;
     }
 
     body {
@@ -32,48 +32,65 @@
       overflow-x: hidden;
     }
 
-    /* 導覽列 */
-    nav {
-      width: 100%;
-      height: 75px;
-      padding: 0 7%;
-      background: var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    /* 右上角浮動圓形導覽 */
+    .floating-nav {
+      position: fixed;
+      top: 24px;
+      right: 28px;
+      z-index: 2000;
     }
 
-    .logo {
+    .nav-toggle {
+      width: 58px;
+      height: 58px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--blue);
       color: white;
       font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-decoration: none;
-      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(2,100,147,0.22);
+      transition: transform .25s, background .25s;
     }
 
+    .nav-toggle:hover { transform: rotate(90deg); background: var(--green); }
+
     .nav-links {
+      position: absolute;
+      top: 70px;
+      right: 0;
       display: flex;
-      align-items: center;
-      gap: 30px;
+      flex-direction: column;
+      gap: 8px;
+      width: 150px;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 8px 28px rgba(38,57,67,.16);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: .22s ease;
+    }
+
+    .floating-nav.open .nav-links {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
 
     .nav-links a {
-      color: white;
+      padding: 10px 13px;
+      border-radius: 12px;
+      color: var(--dark);
       text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      transition: 0.3s;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: .2s;
     }
 
-    .nav-links a:hover {
-      color: #d5f2a9;
-      transform: translateY(-2px);
-    }
+    .nav-links a:hover { color: var(--blue); background: #edf6ef; }
 
     /* 主要內容 */
     main {
@@ -124,14 +141,6 @@
       margin: 0 auto 12px;
     }
 
-    .characters {
-      width: min(620px, 85%);
-      max-height: 400px;
-      object-fit: contain;
-      margin: 0 auto -8px;
-      display: block;
-    }
-
     .home-subtitle {
       font-size: 19px;
       color: var(--green);
@@ -166,21 +175,6 @@
     }
 
     /* 吉祥物導覽 */
-    .home-guide {
-      width: min(650px, 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin: 12px auto 0;
-    }
-
-    .home-mascot {
-      width: 150px;
-      max-height: 175px;
-      object-fit: contain;
-      flex: 0 0 auto;
-    }
 
     .mascot-dialog {
       position: relative;
@@ -309,6 +303,45 @@
 
     .mascot-recommendation .mascot-dialog::before {
       background: white;
+    }
+
+
+    /* 浮動吉祥物：對話框在左、角色在右 */
+    .floating-mascot {
+      position: fixed;
+      right: 24px;
+      bottom: 22px;
+      z-index: 1200;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      width: min(440px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+    .floating-mascot[hidden] { display: none; }
+    .floating-mascot .mascot-dialog {
+      flex: 1;
+      min-width: 0;
+      padding: 15px 17px;
+      background: rgba(255,255,255,.96);
+      border-color: #dcebdc;
+      font-size: 14px;
+      box-shadow: 0 8px 26px rgba(38,57,67,.13);
+    }
+    .floating-mascot .mascot-dialog::before {
+      left: auto;
+      right: -10px;
+      top: auto;
+      bottom: 25px;
+      transform: rotate(225deg);
+      background: rgba(255,255,255,.96);
+      border-color: #dcebdc;
+    }
+    .floating-mascot img {
+      width: 112px;
+      height: 150px;
+      object-fit: contain;
+      flex: 0 0 auto;
     }
 
     /* 區塊標題 */
@@ -663,17 +696,6 @@
 
     /* 平板 */
     @media (max-width: 900px) {
-      nav {
-        padding: 0 4%;
-      }
-
-      .nav-links {
-        gap: 15px;
-      }
-
-      .nav-links a {
-        font-size: 13px;
-      }
 
       #small-spots .spot-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -686,28 +708,6 @@
 
     /* 手機 */
     @media (max-width: 600px) {
-      nav {
-        height: auto;
-        min-height: 70px;
-        padding: 14px 5%;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .logo {
-        font-size: 22px;
-      }
-
-      .nav-links {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 18px;
-      }
-
-      .nav-links a {
-        font-size: 12px;
-      }
 
       section {
         padding: 65px 6%;
@@ -872,9 +872,12 @@
         font-size: 24px;
       }
 
-      .dot {
-        opacity: 0.45;
-      }
+      .dot { opacity: 0.43; }
+      .floating-nav { top: 14px; right: 14px; }
+      .nav-toggle { width: 52px; height: 52px; }
+      .floating-mascot { right: 10px; bottom: 12px; gap: 5px; width: min(350px, calc(100vw - 20px)); }
+      .floating-mascot img { width: 82px; height: 112px; }
+      .floating-mascot .mascot-dialog { padding: 11px 12px; font-size: 12px; }
     }
 
     @media (max-width: 380px) {
@@ -888,18 +891,27 @@
 
 <body>
 
-  <!-- 導覽列 -->
-  <nav>
-    <a href="#home" class="logo">基隆哪裡趣</a>
-
-    <div class="nav-links">
+  <!-- 右上角浮動導覽 -->
+  <div class="floating-nav" id="floatingNav">
+    <button class="nav-toggle" id="navToggle" aria-label="開啟導覽選單"
+            aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主要導覽">
       <a href="#home">首頁</a>
-      <a href="#about">專題簡介</a>
+      <a href="#about">簡介</a>
       <a href="#introduce-nuannuan">介紹暖暖</a>
-      <a href="#big-spots">9大景點</a>
-      <a href="#small-spots">12小景點</a>
+      <a href="#big-spots">9 大景點</a>
+      <a href="#small-spots">12 小景點</a>
+    </nav>
+  </div>
+
+  <!-- 依所在區域切換的浮動吉祥物（首頁隱藏） -->
+  <div class="floating-mascot" id="floatingMascot" aria-live="polite" hidden>
+    <div class="mascot-dialog">
+      <span class="mascot-name" id="floatingMascotName"></span>
+      <p id="floatingMascotMessage"></p>
     </div>
-  </nav>
+    <img id="floatingMascotImage" src="" alt="">
+  </div>
 
   <main>
 
@@ -911,34 +923,20 @@
           alt="基隆哪裡趣標題字體圖"
           class="title-image"
         >
-        <img
-          src="./assets/characters.png"
-          alt="基隆哪裡趣角色插畫"
-          class="characters"
-        >
-        <p class="home-subtitle">一起探索暖暖的美好</p>
+<p class="home-subtitle">一起探索暖暖的美好</p>
       </div>
 
       <p class="home-description">
         從熟悉的街道出發，發現暖暖不一樣的風景。
         跟著我們一起走進基隆暖暖，探索在地文化、特色景點與生活故事！
       </p>
-
-      <div class="home-guide" aria-live="polite">
-        <img src="./assets/G.png" alt="蕨蕨吉祥物" class="home-mascot">
-        <div class="mascot-dialog">
-          <span class="mascot-name">蕨蕨</span>
-          <p id="juejueMessage"></p>
-          <a href="#about" class="start-button home-start-button" id="homeStartButton">開始探索</a>
-        </div>
-      </div>
     </section>
 
     <!-- 專題簡介 -->
     <section id="about">
       <div class="section-heading">
         <div class="en">ABOUT OUR PROJECT</div>
-        <h2>專題簡介</h2>
+        <h2>簡介</h2>
         <p>用不同的方式，發現暖暖的魅力。</p>
       </div>
 
@@ -978,17 +976,9 @@
         <div class="nuannuan-intro-right">
           <div class="nuannuan-intro-text">
             <div class="intro-mark"></div>
-            <h2>暖暖區</h2>
             <p>
-              位於臺灣基隆市最南端，其名稱源自平埔族凱達格蘭族「Nana」社，漢人移墾後轉音為「暖暖」。臺灣最早設置現代化都市水源地的地方，結合了百年歷史古蹟、壺穴峽谷生態與純樸山城風情。
+              暖暖區，位於臺灣基隆市最南端，其名稱源自平埔族凱達格蘭族「Nana」社，漢人移墾後轉音為「暖暖」。臺灣最早設置現代化都市水源地的地方，結合了百年歷史古蹟、壺穴峽谷生態與純樸山城風情。
             </p>
-          </div>
-          <div class="stone-guide">
-            <img src="./assets/S.png" alt="石石吉祥物">
-            <div class="mascot-dialog">
-              <span class="mascot-name">石石</span>
-              <p id="shishiMessage"></p>
-            </div>
           </div>
         </div>
       </div>
@@ -1211,26 +1201,7 @@
 
         container.appendChild(card);
 
-        // 九大景點每三個穿插一次淼淼；小景點維持每四個推薦一次
-        const recommendationInterval = type === "9 大景點" ? 3 : 4;
-        if ((index + 1) % recommendationInterval === 0 && index < spots.length - 1) {
-          const recommendation = document.createElement("div");
-          recommendation.className = "mascot-recommendation";
-          const messages = type === "9 大景點"
-            ? ["這幾個地方各有特色，繼續往下看看，還有更多暖暖的小故事！", "走訪完這些景點後，也別忘了留意沿途的風景喔！"]
-            : ["這些藏在街區裡的小地方，也有值得慢慢發現的故事！", "旅行不一定要走很遠，巷弄裡也藏著暖暖的魅力！"];
-          const message = messages[Math.floor(index / 4) % messages.length];
-          recommendation.innerHTML = `
-            <img src="./assets/w.png" alt="景點推薦吉祥物">
-            <div class="mascot-dialog">
-              <span class="mascot-name">淼淼</span>
-              <p class="miaomiao-message"></p>
-            </div>
-          `;
-          container.appendChild(recommendation);
-          const miaomiaoMessage = recommendation.querySelector(".miaomiao-message");
-          typeWhenVisible(miaomiaoMessage, message, 55);
-        }
+
       });
     }
 
@@ -1265,57 +1236,131 @@
     createSpotCards(bigSpots, "bigSpotGrid", "9 大景點");
     createSpotCards(smallSpots, "smallSpotGrid", "12 小景點");
 
-    // 三隻吉祥物共用逐字顯示效果
-    function typeText(element, text, speed = 65, onComplete) {
+    // 吉祥物逐字效果：切換區域時取消上一段計時，避免舊文字混入新訊息
+    let mascotTypingTimer = null;
+    let mascotTypingToken = 0;
+
+    function typeText(element, message, speed = 52) {
       if (!element) return;
+      if (mascotTypingTimer !== null) {
+        window.clearTimeout(mascotTypingTimer);
+        mascotTypingTimer = null;
+      }
+      const token = ++mascotTypingToken;
+      const characters = Array.from(message);
       let index = 0;
       element.textContent = "";
 
       function writeNextCharacter() {
-        if (index < text.length) {
-          element.textContent += text.charAt(index);
-          index += 1;
-          window.setTimeout(writeNextCharacter, speed);
-        } else if (typeof onComplete === "function") {
-          onComplete();
+        if (token !== mascotTypingToken) return;
+        if (index < characters.length) {
+          element.textContent += characters[index++];
+          mascotTypingTimer = window.setTimeout(writeNextCharacter, speed);
+        } else {
+          mascotTypingTimer = null;
         }
       }
-
       writeNextCharacter();
     }
 
-    // 元素進入畫面時才開始逐字顯示，避免還沒看到角色就先播完
-    function typeWhenVisible(element, text, speed = 65, onComplete) {
-      if (!element) return;
+    const mascotBySection = {
+      home: {
+        name: "蕨蕨", image: "./assets/G.png", alt: "蕨蕨吉祥物",
+        message: "你好！我是蕨蕨 你準備好和我們一起探索暖暖了嗎？"
+      },
+      "introduce-nuannuan": {
+        name: "石石", image: "./assets/S.png", alt: "石石吉祥物",
+        message: "嗨！我是石石 讓我來為你介紹暖暖區這個地方"
+      },
+      "big-spots": {
+        name: "淼淼", image: "./assets/w.png", alt: "淼淼吉祥物",
+        message: "我是淼淼 一起來探索九大特色景點吧！"
+      },
+      "small-spots": {
+        name: "淼淼", image: "./assets/w.png", alt: "淼淼吉祥物",
+        message: "跟著淼淼繼續探索12個小景點吧！"
+      }
+    };
 
-      if (!("IntersectionObserver" in window)) {
-        typeText(element, text, speed, onComplete);
+    const floatingMascot = document.getElementById("floatingMascot");
+    const floatingMascotName = document.getElementById("floatingMascotName");
+    const floatingMascotMessage = document.getElementById("floatingMascotMessage");
+    const floatingMascotImage = document.getElementById("floatingMascotImage");
+    let activeMascotSection = null;
+
+    function showMascotFor(sectionId) {
+      if (activeMascotSection === sectionId) return;
+      activeMascotSection = sectionId;
+      const mascot = mascotBySection[sectionId];
+
+      if (!mascot) {
+        if (mascotTypingTimer !== null) window.clearTimeout(mascotTypingTimer);
+        mascotTypingTimer = null;
+        mascotTypingToken += 1;
+        floatingMascot.hidden = true;
+        floatingMascotMessage.textContent = "";
         return;
       }
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            observer.unobserve(element);
-            typeText(element, text, speed, onComplete);
-          }
-        });
-      }, { threshold: 0.35 });
-
-      observer.observe(element);
+      floatingMascot.hidden = false;
+      floatingMascotName.textContent = mascot.name;
+      floatingMascotImage.src = mascot.image;
+      floatingMascotImage.alt = mascot.alt;
+      typeText(floatingMascotMessage, mascot.message, 52);
     }
 
-    // 首頁：蕨蕨先說完歡迎詞，再顯示開始探索按鈕
-    const welcomeText = "你好！我是蕨蕨，你準備好和我們一起探索暖暖了嗎？";
-    const welcomeElement = document.getElementById("juejueMessage");
-    const startButton = document.getElementById("homeStartButton");
-    typeText(welcomeElement, welcomeText, 75, () => {
-      startButton.classList.add("show");
-    });
+    // 以畫面上方約 42% 的位置判斷目前區域，避免多個區塊同時進入視窗時亂跳
+    const mascotSections = Array.from(document.querySelectorAll(
+      "#home, #about, #introduce-nuannuan, #big-spots, #small-spots"
+    ));
+    let mascotScrollScheduled = false;
 
-    // 介紹暖暖：石石的介紹也逐字出現
-    const shishiMessage = document.getElementById("shishiMessage");
-    typeWhenVisible(shishiMessage, "嗨！我是石石，讓我來向你介紹暖暖區這個地方。", 65);
+    function updateMascotSection() {
+      mascotScrollScheduled = false;
+      const markerY = Math.min(window.innerHeight * 0.42, window.innerHeight - 1);
+      let currentSection = mascotSections.find(section => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= markerY && rect.bottom > markerY;
+      });
+
+      if (!currentSection) {
+        currentSection = mascotSections.reduce((nearest, section) => {
+          const rect = section.getBoundingClientRect();
+          const distance = Math.min(Math.abs(rect.top - markerY), Math.abs(rect.bottom - markerY));
+          if (!nearest || distance < nearest.distance) return { section, distance };
+          return nearest;
+        }, null)?.section;
+      }
+
+      if (currentSection) showMascotFor(currentSection.id);
+    }
+
+    function scheduleMascotUpdate() {
+      if (mascotScrollScheduled) return;
+      mascotScrollScheduled = true;
+      window.requestAnimationFrame(updateMascotSection);
+    }
+
+    window.addEventListener("scroll", scheduleMascotUpdate, { passive: true });
+    window.addEventListener("resize", scheduleMascotUpdate);
+    window.addEventListener("load", updateMascotSection);
+    updateMascotSection();
+
+    // 浮動導覽開合與選單點擊後自動收合
+    const floatingNav = document.getElementById("floatingNav");
+    const navToggle = document.getElementById("navToggle");
+    navToggle.addEventListener("click", () => {
+      const isOpen = floatingNav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.textContent = isOpen ? "×" : "☰";
+    });
+    document.querySelectorAll("#navLinks a").forEach(link => {
+      link.addEventListener("click", () => {
+        floatingNav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.textContent = "☰";
+      });
+    });
 
     /* =========================
        30 顆裝飾圓點
@@ -1324,41 +1369,39 @@
     ========================= */
 
 const dotSettings = [
+  // 左側：分散在畫面外圍，不貼邊；局部靠近形成自然重疊
+  {side:"left", x:4,  y:6,  size:82, color:"#32A85A"},
+  {side:"left", x:13, y:12, size:42, color:"#168B58"},
+  {side:"left", x:7,  y:20, size:64, color:"#20A6D2"},
+  {side:"left", x:17, y:27, size:30, color:"#F08A32"},
+  {side:"left", x:3,  y:34, size:76, color:"#168B58"},
+  {side:"left", x:12, y:39, size:46, color:"#55BD65"},
+  {side:"left", x:6,  y:49, size:60, color:"#159BC4"},
+  {side:"left", x:17, y:56, size:34, color:"#32A85A"},
+  {side:"left", x:3,  y:65, size:84, color:"#55BD65"},
+  {side:"left", x:12, y:70, size:44, color:"#F08A32"},
+  {side:"left", x:6,  y:80, size:68, color:"#20A6D2"},
+  {side:"left", x:16, y:87, size:32, color:"#168B58"},
+  {side:"left", x:4,  y:95, size:72, color:"#32A85A"},
+  {side:"left", x:14, y:3,  size:38, color:"#159BC4"},
+  {side:"left", x:19, y:45, size:25, color:"#F08A32"},
 
-  // 左側15顆
-  {side:"left", x:-3,  y:5,  size:82, color:"#026493"},
-  {side:"left", x:12,  y:12, size:38, color:"#86b649"},
-  {side:"left", x:5,   y:20, size:65, color:"#2aabd5"},
-  {side:"left", x:21,  y:28, size:30, color:"#86b649"},
-  {side:"left", x:-2,  y:38, size:75, color:"#026493"},
-  {side:"left", x:11,  y:46, size:48, color:"#86b649"},
-  {side:"left", x:23,  y:55, size:58, color:"#2aabd5"},
-  {side:"left", x:4,   y:65, size:68, color:"#026493"},
-  {side:"left", x:17,  y:74, size:34, color:"#86b649"},
-  {side:"left", x:-3,  y:85, size:88, color:"#2aabd5"},
-  {side:"left", x:9,   y:94, size:45, color:"#026493"},
-  {side:"left", x:25,  y:18, size:28, color:"#2aabd5"},
-  {side:"left", x:15,  y:35, size:55, color:"#86b649"},
-  {side:"left", x:6,   y:82, size:40, color:"#2aabd5"},
-  {side:"left", x:22,  y:91, size:62, color:"#026493"},
-
-  // 右側15顆
-  {side:"right", x:-3,  y:8,  size:85, color:"#2aabd5"},
-  {side:"right", x:12,  y:15, size:40, color:"#86b649"},
-  {side:"right", x:5,   y:24, size:68, color:"#026493"},
-  {side:"right", x:21,  y:32, size:30, color:"#86b649"},
-  {side:"right", x:-2,  y:42, size:78, color:"#2aabd5"},
-  {side:"right", x:11,  y:50, size:46, color:"#026493"},
-  {side:"right", x:23,  y:59, size:60, color:"#86b649"},
-  {side:"right", x:4,   y:68, size:65, color:"#2aabd5"},
-  {side:"right", x:17,  y:77, size:36, color:"#026493"},
-  {side:"right", x:-3,  y:88, size:90, color:"#86b649"},
-  {side:"right", x:9,   y:96, size:48, color:"#2aabd5"},
-  {side:"right", x:25,  y:20, size:28, color:"#026493"},
-  {side:"right", x:15,  y:37, size:54, color:"#86b649"},
-  {side:"right", x:6,   y:84, size:42, color:"#026493"},
-  {side:"right", x:22,  y:93, size:62, color:"#2aabd5"}
-
+  // 右側：錯落分布，與左側不完全對稱
+  {side:"right", x:5,  y:4,  size:78, color:"#159BC4"},
+  {side:"right", x:14, y:11, size:44, color:"#168B58"},
+  {side:"right", x:7,  y:19, size:70, color:"#55BD65"},
+  {side:"right", x:18, y:25, size:30, color:"#F08A32"},
+  {side:"right", x:3,  y:33, size:78, color:"#32A85A"},
+  {side:"right", x:12, y:39, size:42, color:"#20A6D2"},
+  {side:"right", x:6,  y:48, size:62, color:"#168B58"},
+  {side:"right", x:17, y:55, size:34, color:"#55BD65"},
+  {side:"right", x:3,  y:64, size:86, color:"#159BC4"},
+  {side:"right", x:12, y:70, size:46, color:"#F08A32"},
+  {side:"right", x:6,  y:79, size:68, color:"#32A85A"},
+  {side:"right", x:16, y:86, size:32, color:"#168B58"},
+  {side:"right", x:4,  y:94, size:76, color:"#55BD65"},
+  {side:"right", x:14, y:2,  size:40, color:"#20A6D2"},
+  {side:"right", x:19, y:45, size:26, color:"#F08A32"}
 ];
 
     const dotContainer = document.createDocumentFragment();
@@ -1367,9 +1410,9 @@ const dotSettings = [
       const dot = document.createElement("div");
 
       dot.className = "dot";
-      dot.style.width = (settings.size * 0.58) + "px";
-      dot.style.height = (settings.size * 0.58) + "px";
-      dot.style.opacity = "0.45";
+      dot.style.width = (settings.size * 0.72) + "px";
+      dot.style.height = (settings.size * 0.72) + "px";
+      dot.style.opacity = "0.62";
       dot.style.backgroundColor = settings.color;
       dot.style.top = settings.y + "%";
 
