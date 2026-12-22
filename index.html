@@ -681,7 +681,22 @@
     .dialog-content {
       flex: 1;
       min-width: 0;
+      min-height: 350px;
       padding: 15px 5px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .dialog-badge {
+      display: block;
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      align-self: flex-end;
+      margin-top: auto;
+      padding-top: 14px;
     }
 
     .dialog-type {
@@ -970,7 +985,13 @@
       }
 
       .dialog-content {
+        min-height: 250px;
         padding: 5px;
+      }
+
+      .dialog-badge {
+        width: 86px;
+        height: 86px;
       }
 
       .dialog-content h2 {
@@ -1152,6 +1173,7 @@
         <h2 id="dialogTitle"></h2>
         <p id="dialogDescription"></p>
         <button class="dialog-close" id="dialogClose">關閉介紹</button>
+        <img class="dialog-badge" id="dialogBadge" src="" alt="景點徽章">
       </div>
     </div>
   </dialog>
@@ -1337,6 +1359,30 @@
 
     const spotDialog = document.getElementById("spotDialog");
 
+    const spotBadges = {
+      "安德宮": "./images/badge-02.png",
+      "暖暖車站": "./images/badge-01.png",
+      "金山街口壁畫": "./images/badge-03.png",
+      "基隆河壺穴": "./images/badge-04.png",
+      "雙生土地公廟": "./images/badge-05.png",
+      "百年幫浦間": "./images/badge-06.png",
+      "卸煤櫃遺址": "./images/badge-07.png",
+      "親水公園": "./images/badge-08.png",
+      "過港路郵局": "./images/badge-09.png",
+      "龜潭": "./images/badge-10.png",
+      "珍味香": "./images/badge-11.png",
+      "金山寺": "./images/badge-12.png",
+      "金山街古井": "./images/badge-13.png",
+      "福興宮": "./images/badge-14.png",
+      "暖壽山": "./images/badge-15.png",
+      "自來水公司": "./images/badge-16.png",
+      "暖暖運動公園": "./images/badge-17.png",
+      "景點壁畫": "./images/badge-18.png",
+      "暖東苗園": "./images/badge-19.png",
+      "西勢水庫": "./images/badge-20.png",
+      "暖暖希望森林": "./images/badge-21.png"
+    };
+
     function openSpotDialog(spot, type) {
       document.getElementById("dialogType").textContent = type;
       document.getElementById("dialogTitle").textContent = spot.name;
@@ -1345,6 +1391,11 @@
       const dialogImage = document.getElementById("dialogImage");
       dialogImage.src = spot.image;
       dialogImage.alt = spot.name;
+
+      const dialogBadge = document.getElementById("dialogBadge");
+      dialogBadge.src = spotBadges[spot.name] || "";
+      dialogBadge.alt = spot.name + "景點徽章";
+      dialogBadge.hidden = !spotBadges[spot.name];
 
       spotDialog.showModal();
     }
