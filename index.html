@@ -107,21 +107,21 @@
       fill: #b9e0df;
       stroke: #9ccfce;
       stroke-width: 2.5;
-      opacity: .22;
+      opacity: .24;
     }
 
     .cloud-one { top: 13%; left: 5%; }
-    .cloud-two { top: 34%; right: 6%; width: clamp(75px, 9vw, 125px); opacity: .22; }
-    .cloud-three { top: 58%; left: 23%; width: clamp(65px, 8vw, 110px); opacity: .18; }
-    .cloud-four { top: 8%; right: 28%; width: clamp(70px, 9vw, 120px); opacity: .2; }
+    .cloud-two { top: 34%; right: 6%; width: clamp(75px, 9vw, 125px); opacity: .24; }
+    .cloud-three { top: 57%; left: 24%; width: clamp(65px, 8vw, 110px); opacity: .20; }
+    .cloud-four { top: 19%; right: 28%; width: clamp(70px, 9vw, 120px); opacity: .18; }
 
     .scene-hills {
       position: absolute;
       left: 0;
       bottom: 0;
       width: 100%;
-      height: clamp(155px, 25vh, 270px);
-      opacity: .24;
+      height: clamp(155px, 24vh, 255px);
+      opacity: .25;
     }
 
     .hill-back { fill: #a9d2a7; }
@@ -288,19 +288,18 @@
     }
 
     .stone-guide img {
-      width: 112px;
-      height: 150px;
+      width: 105px;
+      max-height: 150px;
       object-fit: contain;
       display: block;
-      flex: 0 0 112px;
+      flex: 0 0 105px;
     }
 
     .stone-guide .mascot-dialog {
       flex: 1;
       padding: 12px 13px;
       font-size: 13px;
-      text-align: center;
-      align-self: center;
+      text-align: left;
       border-radius: 17px;
     }
 
@@ -378,6 +377,15 @@
       height: 150px;
       object-fit: contain;
       flex: 0 0 auto;
+    }
+
+    /* 石石原圖的留白較多，稍微放大；與對話框垂直置中 */
+    .floating-mascot.stone-active {
+      align-items: center;
+    }
+    .floating-mascot.stone-active img {
+      transform: scale(1.22);
+      transform-origin: center center;
     }
 
     /* 區塊標題 */
@@ -844,10 +852,9 @@
       }
 
       .stone-guide img {
-        width: 112px;
-        height: 150px;
-        max-height: none;
-        flex: 0 0 112px;
+        width: 100px;
+        max-height: 115px;
+        flex: 0 0 100px;
       }
 
 
@@ -1002,12 +1009,13 @@
         font-size: 24px;
       }
 
-      .scene-cloud { opacity: .18; }
-      .scene-hills { height: 150px; opacity: .22; }
+      .scene-cloud { opacity: .20; }
+      .scene-hills { height: 140px; opacity: .22; }
       .floating-nav { top: 28px; right: 24px; }
       .nav-toggle { width: 52px; height: 52px; }
       .floating-mascot { right: 10px; bottom: 12px; gap: 5px; width: min(350px, calc(100vw - 20px)); }
       .floating-mascot img { width: 82px; height: 112px; }
+      .floating-mascot.stone-active img { transform: scale(1.18); }
       .floating-mascot .mascot-dialog { padding: 11px 12px; font-size: 12px; }
     }
 
@@ -1037,8 +1045,8 @@
       <path d="M25 61C8 61 5 40 18 31C25 26 34 26 42 30C48 8 77 2 91 22C109 9 135 17 139 39C160 37 171 48 166 61C163 69 155 72 143 72H29C27 72 26 67 25 61Z"/>
     </svg>
     <svg class="scene-hills" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <path class="hill-back" d="M0 150C105 55 205 8 330 112C435 198 555 28 710 78C835 118 900 150 1035 72C1160 -5 1305 35 1440 105V220H0Z"/>
-      <path class="hill-front" d="M0 178C130 115 235 90 355 158C485 205 600 90 750 120C890 150 1005 178 1135 128C1260 72 1365 95 1440 138V220H0Z"/>
+      <path class="hill-back" d="M0 142C125 50 225 8 350 125C465 205 585 48 735 88C855 120 930 155 1060 88C1190 8 1325 55 1440 112V220H0Z"/>
+      <path class="hill-front" d="M0 174C145 112 240 118 360 162C500 205 625 112 760 132C900 153 1015 190 1150 142C1280 72 1360 112 1440 145V220H0Z"/>
     </svg>
   </div>
 
@@ -1388,7 +1396,7 @@
       "自來水公司": "./images/badge-16.png",
       "暖暖運動公園": "./images/badge-17.png",
       "景點壁畫": "./images/badge-18.png",
-      "暖東苗園": "./images/badge-19.png",
+      "暖暖吊橋": "./images/badge-19.png",
       "西勢水庫": "./images/badge-20.png",
       "暖暖希望森林": "./images/badge-21.png"
     };
@@ -1511,6 +1519,7 @@
       }
 
       floatingMascot.hidden = false;
+      floatingMascot.classList.toggle("stone-active", mascot.name === "石石");
       floatingMascotName.textContent = mascot.name;
       floatingMascotImage.src = mascot.image;
       floatingMascotImage.alt = mascot.alt;
