@@ -753,6 +753,12 @@
 
     /* 頁尾前的小遊戲邀請區：左側插圖、右側對話框 */
     .game-invite {
+      display: block;
+      position: relative;
+      z-index: 2;
+      visibility: visible;
+      opacity: 1;
+      min-height: 280px;
       padding: 55px 8% 70px;
       background: transparent;
     }
@@ -1265,8 +1271,6 @@
       <div class="spot-grid" id="smallSpotGrid"></div>
     </section>
 
-  </main>
-
   <!-- 小遊戲邀請：左側人物插圖、右側對話框 -->
   <section class="game-invite" aria-label="小遊戲邀請">
     <div class="game-invite-inner">
@@ -1279,6 +1283,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- 頁尾 -->
   <footer>
