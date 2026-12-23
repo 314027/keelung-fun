@@ -107,13 +107,13 @@
       fill: #b9e0df;
       stroke: #9ccfce;
       stroke-width: 2.5;
-      opacity: .24;
+      opacity: .14;
     }
 
-    .cloud-one { top: 13%; left: 5%; }
-    .cloud-two { top: 34%; right: 6%; width: clamp(75px, 9vw, 125px); opacity: .24; }
-    .cloud-three { top: 57%; left: 24%; width: clamp(65px, 8vw, 110px); opacity: .20; }
-    .cloud-four { top: 19%; right: 28%; width: clamp(70px, 9vw, 120px); opacity: .18; }
+    .cloud-one { top: 13%; left: 5%; opacity: .14; }
+    .cloud-two { top: 34%; right: 6%; width: clamp(75px, 9vw, 125px); opacity: .13; }
+    .cloud-three { top: 57%; left: 24%; width: clamp(65px, 8vw, 110px); opacity: .12; }
+    .cloud-four { top: 19%; right: 28%; width: clamp(70px, 9vw, 120px); opacity: .11; }
 
     .scene-hills {
       position: absolute;
@@ -121,7 +121,7 @@
       bottom: 0;
       width: 100%;
       height: clamp(155px, 24vh, 255px);
-      opacity: .25;
+      opacity: .15;
     }
 
     .hill-back { fill: #a9d2a7; }
@@ -348,7 +348,7 @@
       bottom: 22px;
       z-index: 1200;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       gap: 10px;
       width: min(440px, calc(100vw - 32px));
       pointer-events: none;
@@ -356,6 +356,7 @@
     .floating-mascot[hidden] { display: none; }
     .floating-mascot .mascot-dialog {
       flex: 1;
+      transform: translateX(-9px);
       min-width: 0;
       padding: 15px 17px;
       background: rgba(255,255,255,.96);
@@ -373,19 +374,21 @@
       border-color: #dcebdc;
     }
     .floating-mascot img {
-      width: 112px;
-      height: 150px;
+      width: 120px;
+      height: 160px;
       object-fit: contain;
       flex: 0 0 auto;
+      transform-origin: center center;
     }
 
-    /* 石石原圖的留白較多，稍微放大；與對話框垂直置中 */
-    .floating-mascot.stone-active {
-      align-items: center;
+    /* 蕨蕨原圖留白較多，微幅放大以匹配另外兩隻的視覺尺寸 */
+    .floating-mascot.fern-active img {
+      transform: scale(1.14);
     }
+
+    /* 石石不再額外放大，避免壓到對話框 */
     .floating-mascot.stone-active img {
-      transform: scale(1.22);
-      transform-origin: center center;
+      transform: none;
     }
 
     /* 區塊標題 */
@@ -702,8 +705,8 @@
 
     .dialog-badge {
       display: block;
-      width: 112px;
-      height: 112px;
+      width: 128px;
+      height: 128px;
       object-fit: contain;
       align-self: flex-end;
       margin-top: auto;
@@ -746,6 +749,66 @@
 
     .dialog-close:hover {
       background: var(--green);
+    }
+
+    /* 頁尾前的小遊戲邀請區：左側插圖、右側對話框 */
+    .game-invite {
+      padding: 55px 8% 70px;
+      background: transparent;
+    }
+
+    .game-invite-inner {
+      width: min(1000px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(220px, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 28px;
+    }
+
+    .game-invite-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .game-invite-image img {
+      display: block;
+      width: min(100%, 340px);
+      max-height: 300px;
+      object-fit: contain;
+    }
+
+    .game-invite-dialog {
+      padding: 30px 36px;
+      border: 2px solid #e1edf0;
+      border-radius: 25px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 10px 30px rgba(2,100,147,.08);
+      text-align: center;
+    }
+
+    .game-invite-dialog p {
+      margin: 0 0 18px;
+      color: #526a73;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .game-invite-link {
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 30px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .game-invite-link:hover {
+      background: var(--blue);
+      transform: translateY(-3px);
     }
 
     /* 頁尾 */
@@ -1001,22 +1064,53 @@
       }
 
       .dialog-badge {
-        width: 86px;
-        height: 86px;
+        width: 100px;
+        height: 100px;
+      }
+
+      .game-invite {
+        padding: 38px 6% 50px;
+      }
+
+      .game-invite-inner {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: 10px;
+      }
+
+      .game-invite-image img {
+        width: 100%;
+        max-height: 190px;
+      }
+
+      .game-invite-dialog {
+        padding: 18px 12px;
+        border-radius: 18px;
+      }
+
+      .game-invite-dialog p {
+        font-size: 15px;
+        margin-bottom: 12px;
+      }
+
+      .game-invite-link {
+        padding: 9px 17px;
+        font-size: 13px;
       }
 
       .dialog-content h2 {
         font-size: 24px;
       }
 
-      .scene-cloud { opacity: .20; }
-      .scene-hills { height: 140px; opacity: .22; }
+      .scene-cloud { opacity: .12; }
+      .scene-hills { height: 140px; opacity: .14; }
       .floating-nav { top: 28px; right: 24px; }
       .nav-toggle { width: 52px; height: 52px; }
-      .floating-mascot { right: 10px; bottom: 12px; gap: 5px; width: min(350px, calc(100vw - 20px)); }
-      .floating-mascot img { width: 82px; height: 112px; }
-      .floating-mascot.stone-active img { transform: scale(1.18); }
-      .floating-mascot .mascot-dialog { padding: 11px 12px; font-size: 12px; }
+      .floating-mascot { right: 10px; bottom: 12px; gap: 5px; width: min(350px, calc(100vw - 20px)); align-items: center; }
+      .floating-mascot img { width: 90px; height: 120px; }
+      .floating-mascot.fern-active img { transform: scale(1.10); }
+      .floating-mascot.stone-active img { transform: none; }
+      .floating-mascot .mascot-dialog { padding: 11px 12px; font-size: 12px; transform: translateX(-5px); }
+      .dialog-badge { width: 100px; height: 100px; }
     }
 
     @media (max-width: 380px) {
@@ -1142,7 +1236,7 @@
           <div class="nuannuan-intro-text reveal-text">
             <div class="intro-mark"></div>
             <p>
-              暖暖區，位於臺灣基隆市最南端，其名稱源自平埔族凱達格蘭族「Nana」社，漢人移墾後轉音為「暖暖」，是臺灣最早設置現代化都市水源地的地方，結合了百年歷史古蹟、壺穴峽谷生態與純樸山城風情。
+              暖暖區，位於臺灣基隆市最南端，其名稱源自平埔族凱達格蘭族「Nana」社，漢人移墾後轉音為「暖暖」。臺灣最早設置現代化都市水源地的地方，結合了百年歷史古蹟、壺穴峽谷生態與純樸山城風情。
             </p>
           </div>
         </div>
@@ -1172,6 +1266,19 @@
     </section>
 
   </main>
+
+  <!-- 小遊戲邀請：左側人物插圖、右側對話框 -->
+  <section class="game-invite" aria-label="小遊戲邀請">
+    <div class="game-invite-inner">
+      <div class="game-invite-image">
+        <img src="./assets/1109-2（1).png" alt="小遊戲邀請人物插圖">
+      </div>
+      <div class="game-invite-dialog">
+        <p>來玩個小遊戲吧！</p>
+        <a class="game-invite-link" href="https://314027.github.io/20261221/" target="_blank" rel="noopener noreferrer">開始探險</a>
+      </div>
+    </div>
+  </section>
 
   <!-- 頁尾 -->
   <footer>
@@ -1520,6 +1627,7 @@
 
       floatingMascot.hidden = false;
       floatingMascot.classList.toggle("stone-active", mascot.name === "石石");
+      floatingMascot.classList.toggle("fern-active", mascot.name === "蕨蕨");
       floatingMascotName.textContent = mascot.name;
       floatingMascotImage.src = mascot.image;
       floatingMascotImage.alt = mascot.alt;
