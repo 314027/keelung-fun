@@ -107,13 +107,13 @@
       fill: #b9e0df;
       stroke: #9ccfce;
       stroke-width: 2.5;
-      opacity: .14;
+      opacity: .25;
     }
 
-    .cloud-one { top: 13%; left: 5%; opacity: .14; }
-    .cloud-two { top: 34%; right: 6%; width: clamp(75px, 9vw, 125px); opacity: .13; }
-    .cloud-three { top: 57%; left: 24%; width: clamp(65px, 8vw, 110px); opacity: .12; }
-    .cloud-four { top: 19%; right: 28%; width: clamp(70px, 9vw, 120px); opacity: .11; }
+    .cloud-one { top: 13%; left: 5%; opacity: .28; }
+    .cloud-two { top: 34%; right: 6%; width: clamp(75px, 9vw, 125px); opacity: .25; }
+    .cloud-three { top: 57%; left: 24%; width: clamp(65px, 8vw, 110px); opacity: .23; }
+    .cloud-four { top: 19%; right: 28%; width: clamp(70px, 9vw, 120px); opacity: .22; }
 
     .scene-hills {
       position: absolute;
@@ -121,7 +121,7 @@
       bottom: 0;
       width: 100%;
       height: clamp(155px, 24vh, 255px);
-      opacity: .15;
+      opacity: .26;
     }
 
     .hill-back { fill: #a9d2a7; }
@@ -383,10 +383,14 @@
 
     /* 蕨蕨原圖留白較多，微幅放大以匹配另外兩隻的視覺尺寸 */
     .floating-mascot.fern-active img {
-      transform: scale(1.14);
+      transform: scale(1.20);
     }
 
-    /* 石石不再額外放大，避免壓到對話框 */
+    /* 淼淼縮小 15%，石石維持基準尺寸 */
+    .floating-mascot.miao-active img {
+      transform: scale(.85);
+    }
+
     .floating-mascot.stone-active img {
       transform: none;
     }
@@ -764,18 +768,23 @@
     }
 
     .game-invite-inner {
-      width: min(1000px, 100%);
+      width: min(850px, 100%);
+      min-height: 300px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(220px, .9fr) minmax(0, 1.1fr);
+      display: flex;
       align-items: center;
-      gap: 28px;
+      justify-content: center;
+      position: relative;
     }
 
     .game-invite-image {
+      position: relative;
+      z-index: 2;
       display: flex;
       justify-content: center;
       align-items: center;
+      flex: 0 0 auto;
+      margin-right: -75px;
     }
 
     .game-invite-image img {
@@ -786,7 +795,10 @@
     }
 
     .game-invite-dialog {
-      padding: 30px 36px;
+      position: relative;
+      z-index: 1;
+      width: min(520px, 70%);
+      padding: 30px 36px 30px 88px;
       border: 2px solid #e1edf0;
       border-radius: 25px;
       background: rgba(255,255,255,.96);
@@ -1079,17 +1091,22 @@
       }
 
       .game-invite-inner {
-        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-        gap: 10px;
+        min-height: 210px;
+        width: 100%;
+      }
+
+      .game-invite-image {
+        margin-right: -42px;
       }
 
       .game-invite-image img {
-        width: 100%;
-        max-height: 190px;
+        width: 180px;
+        max-height: 210px;
       }
 
       .game-invite-dialog {
-        padding: 18px 12px;
+        width: min(300px, 76%);
+        padding: 18px 12px 18px 48px;
         border-radius: 18px;
       }
 
@@ -1107,13 +1124,14 @@
         font-size: 24px;
       }
 
-      .scene-cloud { opacity: .12; }
-      .scene-hills { height: 140px; opacity: .14; }
+      .scene-cloud { opacity: .25; }
+      .scene-hills { height: 140px; opacity: .24; }
       .floating-nav { top: 28px; right: 24px; }
       .nav-toggle { width: 52px; height: 52px; }
       .floating-mascot { right: 10px; bottom: 12px; gap: 5px; width: min(350px, calc(100vw - 20px)); align-items: center; }
       .floating-mascot img { width: 90px; height: 120px; }
-      .floating-mascot.fern-active img { transform: scale(1.10); }
+      .floating-mascot.fern-active img { transform: scale(1.20); }
+      .floating-mascot.miao-active img { transform: scale(.85); }
       .floating-mascot.stone-active img { transform: none; }
       .floating-mascot .mascot-dialog { padding: 11px 12px; font-size: 12px; transform: translateX(-5px); }
       .dialog-badge { width: 100px; height: 100px; }
@@ -1634,6 +1652,7 @@
       floatingMascot.hidden = false;
       floatingMascot.classList.toggle("stone-active", mascot.name === "石石");
       floatingMascot.classList.toggle("fern-active", mascot.name === "蕨蕨");
+      floatingMascot.classList.toggle("miao-active", mascot.name === "淼淼");
       floatingMascotName.textContent = mascot.name;
       floatingMascotImage.src = mascot.image;
       floatingMascotImage.alt = mascot.alt;
