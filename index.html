@@ -108,12 +108,19 @@
       stroke: #9ccfce;
       stroke-width: 2.5;
       opacity: .25;
+      animation: cloudFloat 9s ease-in-out infinite alternate;
+      will-change: transform;
     }
 
-    .cloud-one { top: 13%; left: 5%; opacity: .28; }
-    .cloud-two { top: 34%; right: 6%; width: clamp(75px, 9vw, 125px); opacity: .25; }
-    .cloud-three { top: 57%; left: 24%; width: clamp(65px, 8vw, 110px); opacity: .23; }
-    .cloud-four { top: 19%; right: 28%; width: clamp(70px, 9vw, 120px); opacity: .22; }
+    .cloud-one { top: 13%; left: 5%; opacity: .28; animation-duration: 11s; }
+    .cloud-two { top: 34%; right: 6%; width: clamp(75px, 9vw, 125px); opacity: .25; animation-duration: 13s; animation-delay: -4s; }
+    .cloud-three { top: 57%; left: 24%; width: clamp(65px, 8vw, 110px); opacity: .23; animation-duration: 10s; animation-delay: -6s; }
+    .cloud-four { top: 19%; right: 28%; width: clamp(70px, 9vw, 120px); opacity: .22; animation-duration: 12s; animation-delay: -2s; }
+
+    @keyframes cloudFloat {
+      from { transform: translate3d(-12px, 0, 0); }
+      to { transform: translate3d(18px, -13px, 0); }
+    }
 
     .scene-hills {
       position: absolute;
@@ -380,17 +387,9 @@
       flex: 0 0 auto;
       transform-origin: center center;
     }
-
-    /* 蕨蕨原圖留白較多，微幅放大以匹配另外兩隻的視覺尺寸 */
-    .floating-mascot.fern-active img {
-      transform: scale(1.20);
-    }
-
-    /* 淼淼縮小 15%，石石維持基準尺寸 */
-    .floating-mascot.miao-active img {
-      transform: scale(.85);
-    }
-
+    /* 三隻吉祥物統一使用石石的基準尺寸 */
+    .floating-mascot.fern-active img,
+    .floating-mascot.miao-active img,
     .floating-mascot.stone-active img {
       transform: none;
     }
@@ -798,11 +797,15 @@
       position: relative;
       z-index: 1;
       width: min(520px, 70%);
-      padding: 30px 36px 30px 88px;
+      padding: 30px 36px;
       border: 2px solid #e1edf0;
       border-radius: 25px;
       background: rgba(255,255,255,.96);
       box-shadow: 0 10px 30px rgba(2,100,147,.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
     }
 
@@ -874,6 +877,9 @@
         opacity: 1;
         transform: none;
         transition: none;
+      }
+      .scene-cloud {
+        animation: none;
       }
     }
 
@@ -1106,7 +1112,7 @@
 
       .game-invite-dialog {
         width: min(300px, 76%);
-        padding: 18px 12px 18px 48px;
+        padding: 18px 14px;
         border-radius: 18px;
       }
 
@@ -1130,8 +1136,8 @@
       .nav-toggle { width: 52px; height: 52px; }
       .floating-mascot { right: 10px; bottom: 12px; gap: 5px; width: min(350px, calc(100vw - 20px)); align-items: center; }
       .floating-mascot img { width: 90px; height: 120px; }
-      .floating-mascot.fern-active img { transform: scale(1.20); }
-      .floating-mascot.miao-active img { transform: scale(.85); }
+      .floating-mascot.fern-active img,
+      .floating-mascot.miao-active img,
       .floating-mascot.stone-active img { transform: none; }
       .floating-mascot .mascot-dialog { padding: 11px 12px; font-size: 12px; transform: translateX(-5px); }
       .dialog-badge { width: 100px; height: 100px; }
@@ -1566,11 +1572,13 @@
     const revealTargets = document.querySelectorAll(
       ".reveal-image, .reveal-text, .spot-card"
     );
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+        } else {
+          // 離開視野時移除狀態；下次滑回來就會重新播放淡入動畫
+          entry.target.classList.remove("is-visible");
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
