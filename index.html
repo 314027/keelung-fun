@@ -36,7 +36,7 @@
     .floating-nav {
       position: fixed;
       top: 42px;
-      right: 58px;
+      left: 58px;
       z-index: 2000;
     }
 
@@ -91,6 +91,26 @@
     }
 
     .nav-links a:hover { color: var(--blue); background: #edf6ef; }
+
+    /* 右上角音效開關 */
+    .sound-toggle {
+      position: fixed;
+      top: 42px;
+      right: 58px;
+      z-index: 2100;
+      width: 58px;
+      height: 58px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(79,126,63,.22);
+      transition: transform .2s, background .2s;
+    }
+    .sound-toggle:hover { transform: translateY(-3px); background: var(--blue); }
+    .sound-toggle[aria-pressed="false"] { background: #82949a; }
 
     /* 淡色背景裝飾：低彩度雲朵與山丘，不遮擋內容 */
     .scene-decor {
@@ -1220,8 +1240,9 @@
 
       .scene-cloud { opacity: .25; }
       .scene-hills { height: 140px; opacity: .24; }
-      .floating-nav { top: 28px; right: 24px; }
+      .floating-nav { top: 28px; left: 18px; }
       .nav-toggle { width: 52px; height: 52px; }
+      .sound-toggle { top: 28px; right: 18px; width: 52px; height: 52px; }
       .floating-mascot { right: 10px; bottom: 12px; gap: 5px; width: min(350px, calc(100vw - 20px)); align-items: center; }
       .floating-mascot img { width: 90px; height: 120px; }
       .floating-mascot.fern-active img,
@@ -1274,6 +1295,10 @@
       <a href="#small-spots">12 小景點</a>
     </nav>
   </div>
+
+  <!-- 右上角音效開關 -->
+  <button class="sound-toggle" id="soundToggle" type="button"
+          aria-label="關閉音效" aria-pressed="true" title="關閉音效">🔊</button>
 
   <!-- 依所在區域切換的浮動吉祥物（首頁隱藏） -->
   <div class="floating-mascot" id="floatingMascot" aria-live="polite" hidden>
@@ -1450,6 +1475,80 @@
   </dialog>
 
   <script>
+    /* =========================
+       音效控制：使用 Web Audio 產生短音效，不需另外準備音檔
+    ========================= */
+    const soundToggle = document.getElementById("soundToggle");
+    let soundEnabled = true;
+    let audioContext = null;
+
+    function getAudioContext() {
+      if (!audioContext) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        audioContext = new AudioContextClass();
+      }
+      if (audioContext.state === "suspended") audioContext.resume();
+      return audioContext;
+    }
+
+    function playTone(frequency, startTime, duration, volume = 0.045, type = "sine") {
+      const ctx = getAudioContext();
+      if (!ctx || !soundEnabled) return;
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, startTime);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start(startTime);
+      oscillator.stop(startTime + duration + 0.03);
+    }
+
+    function playSound(kind) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime + 0.015;
+      // 音量刻意控制得較小，且每次操作只呼叫一種音效。
+      if (kind === "click") {
+        playTone(660, now, 0.075, 0.025, "sine");
+        playTone(880, now + 0.045, 0.065, 0.018, "sine");
+      } else if (kind === "correct") {
+        playTone(523.25, now, 0.13, 0.035);
+        playTone(659.25, now + 0.12, 0.14, 0.035);
+        playTone(783.99, now + 0.25, 0.2, 0.038);
+      } else if (kind === "wrong") {
+        playTone(392, now, 0.16, 0.026, "triangle");
+        playTone(329.63, now + 0.14, 0.2, 0.023, "triangle");
+      } else if (kind === "finish") {
+        playTone(523.25, now, 0.16, 0.035);
+        playTone(659.25, now + 0.14, 0.16, 0.035);
+        playTone(783.99, now + 0.28, 0.16, 0.038);
+        playTone(1046.5, now + 0.43, 0.32, 0.04);
+      }
+    }
+
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.textContent = soundEnabled ? "🔊" : "🔇";
+      soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+      soundToggle.setAttribute("aria-label", soundEnabled ? "關閉音效" : "開啟音效");
+      soundToggle.title = soundEnabled ? "關閉音效" : "開啟音效";
+      if (soundEnabled) getAudioContext();
+    });
+
+    // 一般按鈕與連結的點擊聲；答題選項及特殊結果按鈕不播放通用音效。
+    document.addEventListener("click", (event) => {
+      const control = event.target.closest("button, a");
+      if (!control || control === soundToggle) return;
+      if (control.classList.contains("quiz-option")) return;
+      playSound("click");
+    });
+
     /* =========================
        21 個景點資料
     ========================= */
@@ -1659,6 +1758,7 @@
       if (isCorrect) correctQuestionCount += 1;
       updateQuizProgress();
       quizQuestionDialog.close();
+      playSound(isCorrect ? "correct" : "wrong");
       document.getElementById("quizResultMessage").textContent = isCorrect ? "恭喜你答對啦！" : "可惜，再接再厲！";
       document.getElementById("quizAnswerReveal").textContent = isCorrect ? "答得真棒，繼續探索暖暖吧！" : `答案是 ${question.answerLabel}`;
       quizResultDialog.showModal();
@@ -1678,6 +1778,7 @@
         document.getElementById("quizFinalTitle").textContent = `你獲得的稱號是：${getExplorerTitle(correctQuestionCount)}`;
         document.getElementById("quizFinalScore").textContent = `你答對了 ${correctQuestionCount} / 22 題，完成了暖暖探索挑戰！`;
         quizFinishDialog.showModal();
+        playSound("finish");
       }
     });
     document.getElementById("quizFinishClose").addEventListener("click", () => quizFinishDialog.close());
