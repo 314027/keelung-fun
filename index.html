@@ -108,18 +108,18 @@
       stroke: #9ccfce;
       stroke-width: 2.5;
       opacity: .25;
-      animation: cloudFloat 9s ease-in-out infinite alternate;
+      animation: cloudFloat 7s ease-in-out infinite alternate;
       will-change: transform;
     }
 
-    .cloud-one { top: 13%; left: 5%; opacity: .28; animation-duration: 11s; }
-    .cloud-two { top: 34%; right: 6%; width: clamp(75px, 9vw, 125px); opacity: .25; animation-duration: 13s; animation-delay: -4s; }
-    .cloud-three { top: 57%; left: 24%; width: clamp(65px, 8vw, 110px); opacity: .23; animation-duration: 10s; animation-delay: -6s; }
-    .cloud-four { top: 19%; right: 28%; width: clamp(70px, 9vw, 120px); opacity: .22; animation-duration: 12s; animation-delay: -2s; }
+    .cloud-one { top: 13%; left: 5%; opacity: .28; animation-duration: 8s; }
+    .cloud-two { top: 34%; right: 6%; width: clamp(75px, 9vw, 125px); opacity: .25; animation-duration: 9s; animation-delay: -4s; }
+    .cloud-three { top: 57%; left: 24%; width: clamp(65px, 8vw, 110px); opacity: .23; animation-duration: 7.5s; animation-delay: -6s; }
+    .cloud-four { top: 19%; right: 28%; width: clamp(70px, 9vw, 120px); opacity: .22; animation-duration: 8.5s; animation-delay: -2s; }
 
     @keyframes cloudFloat {
-      from { transform: translate3d(-12px, 0, 0); }
-      to { transform: translate3d(18px, -13px, 0); }
+      from { transform: translate3d(-28px, 8px, 0); }
+      to { transform: translate3d(38px, -28px, 0); }
     }
 
     .scene-hills {
@@ -389,9 +389,97 @@
     }
     /* 三隻吉祥物統一使用石石的基準尺寸 */
     .floating-mascot.fern-active img,
-    .floating-mascot.miao-active img,
-    .floating-mascot.stone-active img {
+    .floating-mascot.miao-active img {
       transform: none;
+    }
+    .floating-mascot.stone-active img {
+      transform: scale(1.1);
+    }
+
+    /* 暖暖答題挑戰 */
+    .challenge-start {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 22px;
+      padding: 12px 28px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(79,126,63,.2);
+      transition: transform .2s, background .2s;
+    }
+    .challenge-start:hover { transform: translateY(-3px); background: var(--blue); }
+    .quiz-dialog {
+      width: min(520px, calc(100% - 30px));
+      max-width: 520px;
+      margin: auto;
+      padding: 30px;
+      border: 0;
+      border-radius: 24px;
+      color: var(--dark);
+      background: #fff;
+      box-shadow: 0 18px 55px rgba(27,55,65,.25);
+    }
+    .quiz-dialog::backdrop { background: rgba(28,48,55,.48); backdrop-filter: blur(3px); }
+    .quiz-kicker { color: var(--green); font-size: 13px; font-weight: 900; letter-spacing: 2px; margin-bottom: 9px; }
+    .quiz-dialog h2 { font-size: 23px; line-height: 1.5; margin-bottom: 20px; }
+    #quizQuestionText { color: var(--blue); font-size: 26px; font-weight: 900; }
+    #quizFinishDialog h2 { color: var(--blue); font-size: 27px; font-weight: 900; }
+    #quizResultMessage { color: var(--blue); font-size: 27px; font-weight: 900; }
+    .quiz-options { display: grid; gap: 11px; }
+    .quiz-option {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #e1eddf;
+      border-radius: 14px;
+      background: #f8fbf6;
+      color: var(--dark);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      transition: .18s;
+    }
+    .quiz-option:hover { border-color: var(--green); background: #eff7e9; transform: translateY(-1px); }
+    .quiz-result-message { font-size: 27px; font-weight: 900; line-height: 1.6; margin-bottom: 10px; }
+    .quiz-reminder { padding: 14px 16px; border-radius: 14px; background: #f0f7ed; color: #52694a; line-height: 1.8; font-size: 14px; margin-top: 16px; }
+    .quiz-primary {
+      display: block;
+      margin: 22px auto 0;
+      padding: 11px 28px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .quiz-progress {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 1100;
+      padding: 11px 16px;
+      border: 1px solid #dcebdc;
+      border-radius: 16px;
+      background: rgba(255,255,255,.94);
+      color: var(--dark);
+      box-shadow: 0 5px 20px rgba(38,57,67,.12);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.7;
+      pointer-events: none;
+    }
+    .quiz-progress strong { color: var(--green); }
+    @media (max-width: 600px) {
+      .quiz-dialog { padding: 24px 20px; }
+      .quiz-dialog h2 { font-size: 20px; }
+      .quiz-progress { left: 8px; bottom: 8px; padding: 8px 11px; font-size: 11px; }
     }
 
     /* 區塊標題 */
@@ -1137,8 +1225,8 @@
       .floating-mascot { right: 10px; bottom: 12px; gap: 5px; width: min(350px, calc(100vw - 20px)); align-items: center; }
       .floating-mascot img { width: 90px; height: 120px; }
       .floating-mascot.fern-active img,
-      .floating-mascot.miao-active img,
-      .floating-mascot.stone-active img { transform: none; }
+      .floating-mascot.miao-active img { transform: none; }
+      .floating-mascot.stone-active img { transform: scale(1.1); }
       .floating-mascot .mascot-dialog { padding: 11px 12px; font-size: 12px; transform: translateX(-5px); }
       .dialog-badge { width: 100px; height: 100px; }
     }
@@ -1266,8 +1354,9 @@
           <div class="nuannuan-intro-text reveal-text">
             <div class="intro-mark"></div>
             <p>
-              暖暖區，位於臺灣基隆市最南端，其名稱源自平埔族凱達格蘭族「Nana」社，漢人移墾後轉音為「暖暖」，是臺灣最早設置現代化都市水源地的地方，結合了百年歷史古蹟、壺穴峽谷生態與純樸山城風情。
+              暖暖區，位於臺灣基隆市最南端，其名稱源自平埔族凱達格蘭族「Nana」社，漢人移墾後轉音為「暖暖」。臺灣最早設置現代化都市水源地的地方，結合了百年歷史古蹟、壺穴峽谷生態與純樸山城風情。
             </p>
+            <button class="challenge-start" id="introChallengeButton" type="button">挑戰一下！</button>
           </div>
         </div>
       </div>
@@ -1333,6 +1422,33 @@
     </div>
   </dialog>
 
+  <div class="quiz-progress" id="quizProgress" aria-live="polite">
+    答題進度：<strong id="quizAnswered">0</strong> / 22 題<br>
+    答對：<strong id="quizCorrect">0</strong> 題
+  </div>
+
+  <dialog class="quiz-dialog" id="quizQuestionDialog">
+    <div class="quiz-kicker" id="quizQuestionKicker">NUANNUAN CHALLENGE</div>
+    <h2 id="quizQuestionText"></h2>
+    <div class="quiz-options" id="quizOptions"></div>
+  </dialog>
+
+  <dialog class="quiz-dialog" id="quizResultDialog">
+    <div class="quiz-kicker">CHALLENGE RESULT</div>
+    <div class="quiz-result-message" id="quizResultMessage"></div>
+    <div id="quizAnswerReveal"></div>
+    <div class="quiz-reminder">小提醒：接下來，每看一個景點就會有一個小問答哦。不用擔心，非常簡單！</div>
+    <button class="quiz-primary" id="quizResultContinue" type="button">繼續探索</button>
+  </dialog>
+
+  <dialog class="quiz-dialog" id="quizFinishDialog">
+    <div class="quiz-kicker">NUANNUAN EXPLORER</div>
+    <h2>恭喜完成 22 題挑戰！</h2>
+    <div class="quiz-result-message" id="quizFinalTitle"></div>
+    <p id="quizFinalScore"></p>
+    <button class="quiz-primary" id="quizFinishClose" type="button">完成</button>
+  </dialog>
+
   <script>
     /* =========================
        21 個景點資料
@@ -1355,7 +1471,7 @@
         name: "金山街口壁畫",
         image: "./images/金山街口壁磁磚壁畫.jpg",
         overview: "以繽紛圖像呈現暖暖街區特色的公共藝術。",
-        detail: "位於基隆市暖暖區安德宮旁、金山街入口處，由畫家王傑老師指導二十多位在地居民彩繪製成，名為《暖暖街景》。畫作採用藍、紅等色彩搭配白底，四周繪有暖暖花草與安德宮等元素，為街道增添活潑色彩。"
+        detail: "位於基隆市暖暖區安德宮旁、金山街入口處，由畫家王傑老師指導二十多位在地居民彩繪製成，名為《暖暖街景》。畫作採用藍、黃、紅等色彩搭配白底，四周繪有暖暖花草與安德宮等元素，為街道增添活潑色彩。"
       },
       {
         name: "基隆河壺穴",
@@ -1471,6 +1587,103 @@
     ];
 
     /* =========================
+       暖暖 22 題探索挑戰
+       介紹暖暖 1 題＋21 個景點各 1 題
+    ========================= */
+    const quizQuestions = {
+      intro: {
+        question: "你知道暖暖的名稱是怎麼來的嗎？",
+        options: ["A. 因為氣候溫暖", "B. 源自凱達格蘭族「Nana」社", "C. 因為以前有很多溫泉"],
+        answer: 1,
+        answerLabel: "B. 源自凱達格蘭族「Nana」社"
+      },
+      "安德宮": { question: "安德宮最具特色、保存完好的百年文物是什麼？", options: ["A. 木雕門神", "B. 石雕龍柱", "C. 彩繪天花板"], answer: 0, answerLabel: "A. 木雕門神" },
+      "暖暖車站": { question: "暖暖車站是全臺首座啟用哪種服務的無人小站？", options: ["A. 自動售票機", "B. 電子票證刷卡", "C. 行李寄物櫃"], answer: 1, answerLabel: "B. 電子票證刷卡" },
+      "金山街口壁畫": { question: "金山街口的《暖暖街景》壁畫由誰共同彩繪？", options: ["A. 在地居民", "B. 外國藝術家", "C. 學校老師單獨完成"], answer: 0, answerLabel: "A. 在地居民" },
+      "基隆河壺穴": { question: "基隆河壺穴主要是怎麼形成的？", options: ["A. 地震擠壓", "B. 河水長期沖刷岩石", "C. 人工挖掘"], answer: 1, answerLabel: "B. 河水長期沖刷岩石" },
+      "雙生土地公廟": { question: "雙生土地公廟是由幾座土地祠並肩共存？", options: ["A. 一座", "B. 兩座", "C. 三座"], answer: 1, answerLabel: "B. 兩座" },
+      "百年幫浦間": { question: "基隆水道工程於哪一年正式完工給水？", options: ["A. 1902 年", "B. 1920 年", "C. 1945 年"], answer: 0, answerLabel: "A. 1902 年" },
+      "卸煤櫃遺址": { question: "卸煤櫃遺址與暖暖早期哪種產業有關？", options: ["A. 製茶業", "B. 煤礦業", "C. 陶瓷業"], answer: 1, answerLabel: "B. 煤礦業" },
+      "親水公園": { question: "暖暖親水公園最具特色的橋是什麼顏色？", options: ["A. 紅色", "B. 黃色", "C. 藍色"], answer: 2, answerLabel: "C. 藍色" },
+      "過港路郵局": { question: "過港路郵局成立於哪一年？", options: ["A. 1960 年", "B. 1980 年", "C. 2000 年"], answer: 0, answerLabel: "A. 1960 年" },
+      "龜潭": { question: "龜潭位於哪兩條水域交會處？", options: ["A. 暖暖溪與基隆河", "B. 淡水河與大漢溪", "C. 南勢溪與北勢溪"], answer: 0, answerLabel: "A. 暖暖溪與基隆河" },
+      "珍味香": { question: "珍味香以哪一類商品聞名？", options: ["A. 手工皮件", "B. 傳統糕餅", "C. 陶藝作品"], answer: 1, answerLabel: "B. 傳統糕餅" },
+      "金山寺": { question: "金山寺的前身名稱是什麼？", options: ["A. 金山堂", "B. 金山宮", "C. 暖暖寺"], answer: 0, answerLabel: "A. 金山堂" },
+      "金山街古井": { question: "早期自來水尚未普及時，金山街古井主要提供什麼？", options: ["A. 灌溉稻田", "B. 居民日常用水", "C. 養殖魚蝦"], answer: 1, answerLabel: "B. 居民日常用水" },
+      "福興宮": { question: "福興宮一樓主要供奉哪位神明？", options: ["A. 媽祖", "B. 福德正神", "C. 關聖帝君"], answer: 1, answerLabel: "B. 福德正神" },
+      "暖壽山": { question: "暖壽山步道約在幾月至幾月可以欣賞油桐花？", options: ["A. 3 至 5 月", "B. 7 至 9 月", "C. 11 至 1 月"], answer: 0, answerLabel: "A. 3 至 5 月" },
+      "自來水公司": { question: "暖暖的早期水利設施原名是什麼？", options: ["A. 基隆水道及水源地", "B. 暖暖河濱水廠", "C. 基隆港供水站"], answer: 0, answerLabel: "A. 基隆水道及水源地" },
+      "暖暖運動公園": { question: "暖暖運動公園有一座約多長的溜滑梯？", options: ["A. 10 公尺", "B. 25 公尺", "C. 50 公尺"], answer: 1, answerLabel: "B. 25 公尺" },
+      "景點壁畫": { question: "景點壁畫主要以什麼視角呈現地方特色？", options: ["A. 俯瞰地圖視角", "B. 海底視角", "C. 太空視角"], answer: 0, answerLabel: "A. 俯瞰地圖視角" },
+      "暖暖吊橋": { question: "暖暖吊橋全長約多少公尺？", options: ["A. 27 公尺", "B. 77 公尺", "C. 177 公尺"], answer: 1, answerLabel: "B. 77 公尺" },
+      "西勢水庫": { question: "西勢水庫也常被稱為什麼？", options: ["A. 暖暖水庫", "B. 金山水庫", "C. 暖東水庫"], answer: 0, answerLabel: "A. 暖暖水庫" },
+      "暖暖希望森林": { question: "暖暖希望森林是透過什麼方式逐步恢復林地？", options: ["A. 大量鋪設草皮", "B. 居民共同種植原生樹種", "C. 引進外國大型樹木"], answer: 1, answerLabel: "B. 居民共同種植原生樹種" }
+    };
+
+    const answeredQuestionIds = new Set();
+    let correctQuestionCount = 0;
+    let activeQuestionId = null;
+    const quizQuestionDialog = document.getElementById("quizQuestionDialog");
+    const quizResultDialog = document.getElementById("quizResultDialog");
+    const quizFinishDialog = document.getElementById("quizFinishDialog");
+
+    function updateQuizProgress() {
+      document.getElementById("quizAnswered").textContent = answeredQuestionIds.size;
+      document.getElementById("quizCorrect").textContent = correctQuestionCount;
+    }
+
+    function openQuizQuestion(questionId) {
+      if (answeredQuestionIds.has(questionId) || !quizQuestions[questionId]) return;
+      activeQuestionId = questionId;
+      const question = quizQuestions[questionId];
+      document.getElementById("quizQuestionKicker").textContent = questionId === "intro" ? "NUANNUAN CHALLENGE · 1 / 22" : "SPOT CHALLENGE · 景點小問答";
+      document.getElementById("quizQuestionText").textContent = question.question;
+      const options = document.getElementById("quizOptions");
+      options.replaceChildren();
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "quiz-option";
+        button.textContent = option;
+        button.addEventListener("click", () => submitQuizAnswer(index));
+        options.appendChild(button);
+      });
+      quizQuestionDialog.showModal();
+    }
+
+    function submitQuizAnswer(selectedIndex) {
+      const question = quizQuestions[activeQuestionId];
+      if (!question || answeredQuestionIds.has(activeQuestionId)) return;
+      const isCorrect = selectedIndex === question.answer;
+      answeredQuestionIds.add(activeQuestionId);
+      if (isCorrect) correctQuestionCount += 1;
+      updateQuizProgress();
+      quizQuestionDialog.close();
+      document.getElementById("quizResultMessage").textContent = isCorrect ? "恭喜你答對啦！" : "可惜，再接再厲！";
+      document.getElementById("quizAnswerReveal").textContent = isCorrect ? "答得真棒，繼續探索暖暖吧！" : `答案是 ${question.answerLabel}`;
+      quizResultDialog.showModal();
+    }
+
+    function getExplorerTitle(score) {
+      if (score === 22) return "暖暖傳說級導覽員";
+      if (score >= 15) return "暖暖知識博士";
+      if (score >= 8) return "暖暖探索達人";
+      return "暖暖見習探險家";
+    }
+
+    document.getElementById("introChallengeButton").addEventListener("click", () => openQuizQuestion("intro"));
+    document.getElementById("quizResultContinue").addEventListener("click", () => {
+      quizResultDialog.close();
+      if (answeredQuestionIds.size === 22) {
+        document.getElementById("quizFinalTitle").textContent = `你獲得的稱號是：${getExplorerTitle(correctQuestionCount)}`;
+        document.getElementById("quizFinalScore").textContent = `你答對了 ${correctQuestionCount} / 22 題，完成了暖暖探索挑戰！`;
+        quizFinishDialog.showModal();
+      }
+    });
+    document.getElementById("quizFinishClose").addEventListener("click", () => quizFinishDialog.close());
+    updateQuizProgress();
+
+    /* =========================
        建立景點卡片
     ========================= */
 
@@ -1555,13 +1768,25 @@
       spotDialog.showModal();
     }
 
-    document.getElementById("dialogClose").addEventListener("click", () => {
+    function closeSpotAndStartQuiz(spot) {
       spotDialog.close();
+      // 每個景點只計入一次；再次查看不會重複計分
+      window.setTimeout(() => openQuizQuestion(spot.name), 180);
+    }
+
+    document.getElementById("dialogClose").addEventListener("click", () => {
+      const title = document.getElementById("dialogTitle").textContent;
+      const currentSpot = [...bigSpots, ...smallSpots].find(item => item.name === title);
+      spotDialog.close();
+      if (currentSpot) window.setTimeout(() => openQuizQuestion(currentSpot.name), 180);
     });
 
     spotDialog.addEventListener("click", (event) => {
       if (event.target === spotDialog) {
+        const title = document.getElementById("dialogTitle").textContent;
+        const currentSpot = [...bigSpots, ...smallSpots].find(item => item.name === title);
         spotDialog.close();
+        if (currentSpot) window.setTimeout(() => openQuizQuestion(currentSpot.name), 180);
       }
     });
 
