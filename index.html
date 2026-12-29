@@ -405,13 +405,12 @@
       flex: 0 0 auto;
       transform-origin: center center;
     }
-    /* 三隻吉祥物統一使用石石的基準尺寸 */
-    .floating-mascot.fern-active img {
+    /* 三隻吉祥物使用相同顯示尺寸 */
+    .floating-mascot.fern-active img,
+    .floating-mascot.miao-active img {
       transform: none;
     }
-    .floating-mascot.miao-active img {
-      transform: scale(.9);
-    }
+    /* 石石比另外兩隻吉祥物放大 10% */
     .floating-mascot.stone-active img {
       transform: scale(1.1);
     }
@@ -1244,8 +1243,8 @@
       .nav-toggle { width: 52px; height: 52px; }
       .floating-mascot { right: 10px; bottom: 12px; gap: 5px; width: min(350px, calc(100vw - 20px)); align-items: center; }
       .floating-mascot img { width: 90px; height: 120px; }
-      .floating-mascot.fern-active img { transform: none; }
-      .floating-mascot.miao-active img { transform: scale(.9); }
+      .floating-mascot.fern-active img,
+      .floating-mascot.miao-active img { transform: none; }
       .floating-mascot.stone-active img { transform: scale(1.1); }
       .floating-mascot .mascot-dialog { padding: 11px 12px; font-size: 12px; transform: translateX(-5px); }
       .dialog-badge { width: 100px; height: 100px; }
